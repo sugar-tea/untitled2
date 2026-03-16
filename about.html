@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于本站 - 徽派建筑数字展示平台</title>
+    <link rel="stylesheet" href="common.css">
+    <style>
+        /* 仅补充和新增样式，不修改原有导航栏/基础样式 */
+        body {
+            background-color: #f8f5f0; /* 米白底色，仿徽派白墙，不覆盖common.css全局样式 */
+            color: #2d3748; /* 黛黑主色，贴合徽派风格 */
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            box-sizing: border-box;
+        }
+        /* 页面头图区 - 新增徽派核心视觉 */
+        .hero-section {
+            position: relative;
+            height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            background: url(".idea/abo/13.jpg") center/cover no-repeat;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+        }
+        .hero-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-family: "SimSun", "宋体", serif;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            max-width: 800px;
+        }
+        .hero-tagline {
+            font-size: 1rem;
+            font-style: italic;
+        }
+        /* 通用区块样式 - 适配原有section */
+        .section {
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+        .section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section h2 {
+            font-size: 1.8rem;
+            color: #9a4444; /* 赭石红，徽派点缀色 */
+            margin-bottom: 2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid #e8e0d5;
+            font-family: "SimSun", "宋体", serif;
+            position: relative;
+        }
+        .section h2::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 80px;
+            height: 2px;
+            background-color: #9a4444;
+        }
+        /* 原有about-card样式升级，保留原class */
+        .about-card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #e8e0d5;
+            transition: all 0.3s ease;
+            position: relative;
+            box-sizing: border-box;
+        }
+        .about-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: #9a4444;
+            opacity: 0.8;
+        }
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        .about-card h3 {
+            color: #2d3748;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-family: "SimSun", "宋体", serif;
+            display: flex;
+            align-items: center;
+        }
+        .about-card h3::before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #9a4444;
+            border-radius: 50%;
+            margin-right: 0.8rem;
+        }
+        .about-card p {
+            color: #4a5568;
+            margin-bottom: 1rem;
+            text-indent: 2em;
+            line-height: 1.6;
+        }
+        .about-card ul {
+            list-style: none;
+            padding-left: 1.6rem;
+            color: #4a5568;
+        }
+        .about-card li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            line-height: 1.6;
+        }
+        .about-card li::before {
+            content: "•";
+            color: #9a4444;
+            font-size: 1.2rem;
+            position: absolute;
+            left: -1rem;
+            top: -2px;
+        }
+        /* 多图片网格布局 - 新增，适配6张/4张/3张图片展示 */
+        .img-grid-6 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .img-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .img-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .img-grid-single {
+            display: flex;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+        .grid-img {
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+        }
+        .grid-img img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+        .img-grid-single .grid-img img {
+            height: 300px;
+            max-width: 800px;
+        }
+        .grid-img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+        .grid-img p {
+            padding: 0.8rem;
+            background-color: #f8f5f0;
+            color: #2d3748;
+            font-size: 0.9rem;
+            text-align: center;
+            margin: 0;
+            text-indent: 0;
+        }
+        /* 返回顶部按钮 - 优化样式，保留原id */
+        .back-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 40px;
+            height: 40px;
+            background-color: #9a4444;
+            color: #fff;
+            text-align: center;
+            line-height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 999;
+            border: none;
+        }
+        .back-top.show {
+            opacity: 1;
+        }
+        /* 页脚 - 微调文字，保留原结构 */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+            background-color: #8c1f1f;
+            color: #f8f5f0;
+        }
+        /* 响应式适配 - 新增，适配移动端 */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            .hero-section {
+                height: 300px;
+            }
+            .section h2 {
+                font-size: 1.5rem;
+            }
+            .about-card h3 {
+                font-size: 1.2rem;
+            }
+            .grid-img img {
+                height: 140px;
+            }
+            .img-grid-single .grid-img img {
+                height: 200px;
+                width: 100%;
+            }
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <!-- 完全保留原有导航栏代码，无任何修改 -->
+    <div class="nav">
+        <a href="index.html">首页</a>
+        <a href="overview.html">建筑总览</a>
+        <a href="category.html">建筑分类</a>
+        <a href="structure.html">结构技艺</a>
+        <a href="famous.html">经典名筑</a>
+        <a href="regional.html">地域特色</a>
+        <a href="culture.html">美学文化</a>
+        <a href="protect.html">保护传承</a>
+        <a href="about.html" class="active">关于本站</a>
+        <a href="login.html" id="loginLink">登录</a>
+        <a href="history.html">浏览记录</a>
+    </div>
+</header>
+
+<div class="container">
+    <!-- 新增徽派主题头图区，提升页面视觉 -->
+    <div class="hero-section">
+        <div class="hero-overlay">
+            <h1 class="hero-title">数字徽州 古建新生</h1>
+            <p class="hero-subtitle">白墙黛瓦藏匠心，数字科技传古韵</p>
+            <p class="hero-tagline">以技术为笔，绘就徽州古建的数字画卷</p>
+        </div>
+    </div>
+
+    <!-- 保留原有section容器，填充徽派核心内容 -->
+    <section class="section">
+        <h2>关于本站</h2>
+
+        <!-- 设计理念 - 6张图片，网格布局展示 -->
+        <div class="about-card">
+            <h3>设计理念</h3>
+            <p>本网站以安徽徽派建筑为核心，通过信息可视化、MG动画、AI数据整理等数字化手段，系统性展示徽派古建的地域特色、营造技艺与文化内涵，让「白墙黛瓦、天人合一」的徽派智慧可感、可看、可传承，助力中华优秀地域文化的活化与传播。</p>
+
+            <!-- 设计理念6张图片 -->
+            <div class="img-grid-6">
+                <div class="grid-img">
+                    <img src=".idea/abo/1.jpg" alt="徽派马头墙特色">
+                    <p>马头墙错落造型</p>
+                </div>
+                <div class="grid-img">
+                    <img src=".idea/abo/2.jpg" alt="徽派天井光影">
+                    <p>天井光影意境</p>
+                </div>
+                <div class="grid-img">
+                    <img src=".idea/abo/3.jpg" alt="徽派水系布局">
+                    <p>宏村牛形水系</p>
+                </div>
+                <div class="grid-img">
+                    <img src=".idea/abo/4.jpg" alt="徽派木雕花纹">
+                    <p>徽派木雕技艺</p>
+                </div>
+                <div class="grid-img">
+                    <img src=".idea/abo/5.jpg" alt="徽派建筑材质">
+                    <p>青砖黛瓦材质</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 技术特色 - 1张图片，居中展示 -->
+        <div class="about-card">
+            <h3>技术特色</h3>
+            <p>本平台融合动态可视化、AI智能整理、多终端响应式三大核心技术，以数字手段重构徽派建筑的展示形式，让传统文化与现代科技深度融合。</p>
+
+            <!-- 技术特色1张图片 -->
+            <div class="img-grid-single">
+                <div class="grid-img">
+                    <img src=".idea/abo/14.PNG" alt="徽派建筑数字展示技术总览">
+                    <p>动态可视化+AI整理+多终端适配</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 制作团队 - 4张图片，网格布局展示 -->
+        <div class="about-card">
+            <h3>制作团队</h3>
+            <p>2026中国大学生计算机设计大赛参赛小组，由计算机专业同学组成，专注徽派建筑文化+数字科技融合，以技术为笔，绘就徽州古建的数字画卷。本次实践通过「技术迭代-文化传承-人才孵化」生态体系，推动科艺融合取得突破。</p>
+
+            <!-- 制作团队4张图片 -->
+            <div class="img-grid-4">
+                <div class="grid-img">
+                    <img src=".idea/abo/6.jpg" alt="团队宏村调研">
+                    <p>宏村实地调研</p>
+                </div>
+                <div class="grid-img">
+                    <img src=".idea/abo/7.jpg" alt="团队西递考察">
+                    <p>西递古村考察</p>
+                </div>
+                <div class="grid-img">
+                    <img src=".idea/abo/8.jpg" alt="团队技术研讨">
+                    <p>技术方案研讨</p>
+                </div>
+                <div class="grid-img">
+                    <img src=".idea/abo/9.jpg" alt="团队成果演示">
+                    <p>成果展示演示</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 参考资料 - 3张图片，网格布局展示 -->
+        <div class="about-card">
+            <h3>参考资料</h3>
+            <p>溯源经典，立足实地，本站内容均依托以下权威资料体系整理创作：</p>
+            <ul>
+                <li><strong>古籍与专著：</strong>《中国古代建筑史》《营造法式》《徽派民居营造技艺》</li>
+                <li><strong>地域史料：</strong>徽州古建筑志、宏村/西递世界文化遗产保护档案</li>
+                <li><strong>官方资料：</strong>歙县文物局、安徽博物院、徽州文化博物馆公开数据</li>
+                <li><strong>实地调研：</strong>宏村、西递、棠樾牌坊群实地考察记录</li>
+            </ul>
+
+            <!-- 参考资料3张图片 -->
+            <div class="img-grid-3">
+                <div class="grid-img">
+                    <img src=".idea/abo/10.jpg" alt="徽派建筑古籍">
+                    <p>徽派建筑古籍文献</p>
+                </div>
+                <div class="grid-img">
+                    <img src=".idea/abo/11.jpg" alt="徽州古建筑档案">
+                    <p>徽州古建筑保护档案</p>
+                </div>
+                <div class="grid-img">
+                    <img src=".idea/abo/12.jpg" alt="实地调研记录">
+                    <p>实地调研原始记录</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 版权声明 - 无图片 -->
+        <div class="about-card">
+            <h3>版权声明</h3>
+            <p>本站仅用于学习与参赛，所有内容依托徽派建筑史料与公开资料整理，原创可视化素材受版权保护；部分图片来源于网络，如有侵权请联系删除。</p>
+        </div>
+
+        <!-- 致谢 - 无图片 -->
+        <div class="about-card">
+            <h3>致谢</h3>
+            <p>感谢所有为徽派建筑保护、研究与传承付出的匠人与学者，感谢指导老师的悉心指点，感谢大赛组委会提供的交流平台，让我们得以用数字技术守护皖韵匠心。</p>
+        </div>
+    </section>
+</div>
+
+<!-- 保留原有返回顶部按钮，无修改 -->
+<div class="back-top" id="backTop">↑</div>
+
+<!-- 微调页脚文字，贴合徽派主题 -->
+<footer>
+    <p>千年营造 · 徽派建筑数字展示平台 © 2026 计算机设计大赛作品</p>
+</footer>
+
+<!-- 保留原有JS代码，仅优化函数拆分，不修改核心逻辑 -->
+<script src="common.js"></script>
+<script>
+    // 手动触发section显示（解决滚动动画未触发的问题）
+    window.addEventListener('load', function() {
+        document.querySelector('.section').classList.add('show');
+
+        // 新增：初始化返回顶部按钮
+        initBackToTop();
+
+        // ========== 原有：页面加载后记录访问 ==========
+        recordPageVisit();
+
+        // ========== 原有：登录状态显示 ==========
+        const isLogin = localStorage.getItem('isLogin') === 'true';
+        const loginLink = document.getElementById('loginLink');
+        if (isLogin) {
+            const userName = localStorage.getItem('loginName') || '游客';
+            loginLink.textContent = `欢迎：${userName}`;
+            loginLink.href = 'javascript:void(0)';
+            loginLink.onclick = function() {
+                if (confirm('是否退出登录？')) {
+                    localStorage.removeItem('isLogin');
+                    localStorage.removeItem('loginName');
+                    window.location.reload();
+                }
+            };
+        } else {
+            loginLink.textContent = '登录/注册';
+            loginLink.href = 'login.html';
+        }
+    });
+
+    // ========== 新增：返回顶部按钮功能（不影响原有逻辑） ==========
+    function initBackToTop() {
+        const backTopBtn = document.getElementById('backTop');
+        window.addEventListener('scroll', function() {
+            backTopBtn.classList.toggle('show', window.scrollY > 300);
+        });
+        backTopBtn.addEventListener('click', function() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        });
+    }
+
+    // ========== 原有：浏览记录追踪函数 ==========
+    // 1. 页面名称映射表（统一管理所有页面名称）
+    const pageNameMap = {
+        'index.html': '首页',
+        'overview.html': '建筑总览',
+        'category.html': '建筑分类',
+        'structure.html': '结构技艺',
+        'famous.html': '经典名筑',
+        'regional.html': '地域特色',
+        'culture.html': '美学文化',
+        'protect.html': '保护传承',
+        'about.html': '关于本站',
+        'login.html': '登录/注册',
+        'history.html': '浏览记录'
+    };
+
+    // 2. 获取当前页面名称
+    function getCurrentPageName() {
+        const path = window.location.pathname;
+        const fileName = path.split('/').pop(); // 提取文件名（如about.html）
+        return pageNameMap[fileName] || '未知页面';
+    }
+
+    // 3. 记录页面访问行为
+    function recordPageVisit() {
+        const currentPage = getCurrentPageName(); // 当前页面名称：关于本站
+        const now = Date.now(); // 当前时间戳
+
+        // 从本地存储获取已有记录
+        let historyRecords = localStorage.getItem('pageHistory');
+        historyRecords = historyRecords ? JSON.parse(historyRecords) : [];
+
+        // 检查是否已有该页面的记录
+        const pageIndex = historyRecords.findIndex(item => item.pageName === currentPage);
+
+        if (pageIndex > -1) {
+            // 已有记录：更新最后访问时间和访问次数
+            historyRecords[pageIndex].lastVisitTime = now;
+            historyRecords[pageIndex].visitCount += 1;
+        } else {
+            // 新记录：添加完整信息
+            historyRecords.push({
+                pageName: currentPage,
+                firstVisitTime: now, // 首次访问时间
+                lastVisitTime: now,  // 最后访问时间
+                visitCount: 1        // 访问次数
+            });
+        }
+
+        // 保存更新后的记录到本地存储
+        localStorage.setItem('pageHistory', JSON.stringify(historyRecords));
+    }
+</script>
+</body>
+</html>

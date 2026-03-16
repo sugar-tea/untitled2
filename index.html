@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>千年营造 · 徽州古代建筑数字博物馆</title>
+    <link rel="stylesheet" href="common.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", "宋体", sans-serif;
+            color: #000 !important;
+        }
+        body {
+            background-color: #FCFAF6;
+            padding: 20px;
+        }
+        html {
+            border: 4px solid red;
+            min-height: 100%;
+        }
+        .nav {
+            background-color: #8B4513;
+            padding: 15px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(139, 69, 19, 0.2);
+        }
+        .nav a {
+            color: white !important;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        .nav a:hover {
+            background-color: #A0522D;
+        }
+        .home-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 30px auto;
+            display: flex;
+            gap: 30px;
+            align-items: stretch;
+            min-height: 500px;
+        }
+
+        .carousel-wrapper {
+            flex: 6;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(139, 69, 19, 0.15);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            height: 900px;  /* 改这里！500px 可以改成 400px、600px、700px */
+
+        }
+        .carousel {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        .carousel-item {
+            width: 100%;
+            height: 100%;
+            display: none;
+            transition: opacity 0.5s ease;
+        }
+        .carousel-item.active {
+            display: block;
+            opacity: 1;
+        }
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 文字固定在轮播图上方 */
+        .carousel-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 5;
+            text-shadow: 0 0 10px rgba(0,0,0,0.8);
+            width: 90%;
+        }
+        .carousel-text h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #fff !important;
+        }
+        .carousel-text p {
+            font-size: 18px;
+            color: #fff !important;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.85);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 22px;
+            color: #8B4513 !important;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        .carousel-btn:hover {
+            background: #8B4513;
+            color: white !important;
+        }
+        .prev-btn {
+            left: 15px;
+        }
+        .next-btn {
+            right: 15px;
+        }
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .indicator.active {
+            background: red;
+            width: 30px;
+            border-radius: 6px;
+        }
+        .content-wrapper {
+            flex: 4;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 50px;
+            padding: 20px 10px;
+        }
+        .intro-box {
+            color: #000;
+            padding: 0 10px;
+        }
+        .intro-box h1 {
+            font-size: 36px;
+            margin-bottom: 25px;
+            font-weight: bold;
+            line-height: 1.3;
+            border-bottom: 2px solid #E8DFC4;
+            padding-bottom: 15px;
+        }
+        .intro-box p {
+            font-size: 17px;
+            line-height: 2;
+            text-indent: 2em;
+        }
+        .modules-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            padding: 0 10px;
+        }
+        .module-item {
+            padding: 20px 25px;
+            background: #F5F2E9;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 2px 8px rgba(139, 69, 19, 0.08);
+        }
+        .module-item:hover {
+            background: #E8DFC4;
+            transform: translateY(-8px);
+            box-shadow: 0 8px 15px rgba(139, 69, 19, 0.12);
+        }
+        .module-item h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .module-item p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .back-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: red;
+            color: white !important;
+            text-align: center;
+            line-height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(255,0,0,0.3);
+            display: none;
+            z-index: 99;
+        }
+        .back-top.show {
+            display: block;
+        }
+        footer {
+            background-color: #8B4513;
+            color: white !important;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+        @media (max-width: 992px) {
+            .home-container {
+                flex-direction: column;
+                gap: 20px;
+                min-height: auto;
+                height: 350px;  /* 改这里！500px 可以改成 400px、600px、700px */
+            }
+            .carousel-wrapper {
+                flex: 1;
+                width: 100%;
+                height: 350px;
+            }
+            .content-wrapper {
+                flex: 1;
+                width: 100%;
+                gap: 30px;
+                padding: 10px;
+            }
+            .intro-box h1 {
+                font-size: 28px;
+            }
+            .intro-box p {
+                font-size: 16px;
+            }
+            .modules-box {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+        @media (max-width: 576px) {
+            .carousel-wrapper {
+                height: 280px;
+            }
+            .intro-box h1 {
+                font-size: 24px;
+            }
+            .nav {
+                gap: 10px;
+                padding: 10px;
+            }
+            .nav a {
+                font-size: 14px;
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav">
+        <a href="index.html">首页</a>
+        <a href="overview.html">建筑总览</a>
+        <a href="category.html">建筑分类</a>
+        <a href="structure.html">结构技艺</a>
+        <a href="famous.html">经典名筑</a>
+        <a href="regional.html">地域特色</a>
+        <a href="culture.html">美学文化</a>
+        <a href="protect.html">保护传承</a>
+        <a href="about.html">关于本站</a>
+        <a href="login.html" id="loginLink">登录</a>
+        <!--<a href="history.html" class="active">浏览记录</a>-->
+    </div>
+</header>
+
+<div class="home-container">
+    <div class="carousel-wrapper" id="carouselWrapper" onclick="goToCurrentPage()">
+        <div class="carousel" id="carousel">
+            <!-- 固定文字 -->
+            <div class="carousel-text">
+                <h1>千年营造 · 徽州古代建筑数字博物馆</h1>
+                <p>一榫一卯，一砖一瓦，传承千年东方营造智慧</p>
+            </div>
+
+            <!-- 图1 -->
+            <div class="carousel-item active" data-href="famous.html">
+                <img src=".idea/zmm/hongcun.jpg" alt="徽州古建马头墙">
+            </div>
+            <!-- 图2 -->
+            <div class="carousel-item" data-href="structure.html">
+                <img src=".idea/zmm/qiankou.jpg" alt="徽州古建木雕">
+            </div>
+            <!-- 图3 -->
+            <div class="carousel-item" data-href="culture.html">
+                <img src=".idea/zmm/tangyue.jpg" alt="徽州古建榫卯结构">
+            </div>
+
+            <button class="carousel-btn prev-btn" onclick="changeCarousel(-1); event.stopPropagation()">‹</button>
+            <button class="carousel-btn next-btn" onclick="changeCarousel(1); event.stopPropagation()">›</button>
+
+            <div class="carousel-indicators">
+                <div class="indicator active" onclick="jumpToCarousel(0); event.stopPropagation()"></div>
+                <div class="indicator" onclick="jumpToCarousel(1); event.stopPropagation()"></div>
+                <div class="indicator" onclick="jumpToCarousel(2); event.stopPropagation()"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="intro-box">
+            <h1>千年营造 · 徽州古代建筑数字博物馆</h1>
+            <p>一榫一卯藏匠心，一砖一瓦承文脉。本数字博物馆以徽州古建为核心，全景呈现徽派建筑的营造技艺、空间形制与文化内涵。通过数字化手段，让马头墙、小青瓦、木雕砖雕、榫卯结构等千年东方营造智慧可看、可感、可研学，让徽州建筑文化跨越时空，永续传承。</p>
+        </div>
+
+        <div class="modules-box">
+            <div class="module-item" onclick="window.location.href='overview.html'">
+                <h3>建筑总览</h3>
+                <p>沉浸式浏览徽州经典古建</p>
+            </div>
+            <div class="module-item" onclick="window.location.href='category.html'">
+                <h3>建筑分类</h3>
+                <p>拆解榫卯/砖瓦/木雕核心工艺</p>
+            </div>
+            <div class="module-item" onclick="window.location.href='structure.html'">
+                <h3>结构技艺</h3>
+                <p>探寻徽派建筑的历史脉络</p>
+            </div>
+            <div class="module-item" onclick="window.location.href='famous.html'">
+                <h3>经典名筑</h3>
+                <p>360°全景体验徽州古建之美</p>
+            </div>
+            <div class="module-item" onclick="window.location.href='regional.html'">
+                <h3>地域特色</h3>
+                <p>360°全景体验徽州古建之美</p>
+            </div>
+            <div class="module-item" onclick="window.location.href='culture.html'">
+                <h3>美学文化</h3>
+                <p>360°全景体验徽州古建之美</p>
+            </div>
+            <div class="module-item" onclick="window.location.href='protect.html'">
+                <h3>保护传承</h3>
+                <p>360°全景体验徽州古建之美</p>
+            </div>
+            <div class="module-item" onclick="window.location.href='about.html'">
+                <h3>关于本站</h3>
+                <p>360°全景体验徽州古建之美</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="back-top" id="backTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
+
+<footer>
+    <p>千年营造 · 徽州古代建筑数字博物馆 © 2026 版权所有</p>
+</footer>
+
+<script src="common.js"></script>
+<script>
+    let currentIndex = 0;
+    const carouselItems = document.querySelectorAll('.carousel-item');
+    const indicators = document.querySelectorAll('.indicator');
+    const carouselWrapper = document.getElementById('carouselWrapper');
+    let autoPlayTimer;
+
+    startAutoPlay();
+
+    function changeCarousel(direction) {
+        carouselItems[currentIndex].classList.remove('active');
+        indicators[currentIndex].classList.remove('active');
+        currentIndex = (currentIndex + direction + carouselItems.length) % carouselItems.length;
+        carouselItems[currentIndex].classList.add('active');
+        indicators[currentIndex].classList.add('active');
+    }
+
+    function jumpToCarousel(index) {
+        stopAutoPlay();
+        carouselItems[currentIndex].classList.remove('active');
+        indicators[currentIndex].classList.remove('active');
+        currentIndex = index;
+        carouselItems[currentIndex].classList.add('active');
+        indicators[currentIndex].classList.add('active');
+        startAutoPlay();
+    }
+
+    function startAutoPlay() {
+        autoPlayTimer = setInterval(() => changeCarousel(1), 5000);
+    }
+    function stopAutoPlay() {
+        clearInterval(autoPlayTimer);
+    }
+
+    carouselWrapper.addEventListener('mouseenter', stopAutoPlay);
+    carouselWrapper.addEventListener('mouseleave', startAutoPlay);
+
+    // 重点：根据当前显示的图片，跳不同页面
+    function goToCurrentPage() {
+        const currentItem = carouselItems[currentIndex];
+        const url = currentItem.getAttribute('data-href');
+        if (url) {
+            window.location.href = url;
+        }
+    }
+
+    window.addEventListener('scroll', function() {
+        const backTop = document.getElementById('backTop');
+        if (window.scrollY > 300) {
+            backTop.classList.add('show');
+        } else {
+            backTop.classList.remove('show');
+        }
+    });
+
+    window.onload = function() {
+        const isLogin = localStorage.getItem('isLogin') === 'true';
+        const loginLink = document.getElementById('loginLink');
+        if (isLogin) {
+            const userName = localStorage.getItem('loginName') || '游客';
+            loginLink.textContent = `欢迎：${userName}`;
+            loginLink.href = 'javascript:void(0)';
+            loginLink.onclick = function() {
+                if (confirm('是否退出登录？')) {
+                    localStorage.removeItem('isLogin');
+                    localStorage.removeItem('loginName');
+                    window.location.reload();
+                }
+            };
+        } else {
+            loginLink.textContent = '登录/注册';
+            loginLink.href = 'login.html';
+        }
+        recordPageVisit();
+    };
+    const pageNameMap = {
+        'index.html': '首页',
+        'overview.html': '建筑总览',
+        'category.html': '建筑分类',
+        'structure.html': '结构技艺',
+        'famous.html': '经典名筑',
+        'regional.html': '地域特色',
+        'culture.html': '美学文化',
+        'protect.html': '保护传承',
+        'about.html': '关于本站',
+        'login.html': '登录/注册',
+        'history.html': '浏览记录'
+    };
+
+    // 2. 获取当前页面名称
+    function getCurrentPageName() {
+        const path = window.location.pathname;
+        const fileName = path.split('/').pop(); // 提取文件名（如index.html）
+        return pageNameMap[fileName] || '未知页面';
+    }
+
+    // 3. 记录页面访问行为
+    function recordPageVisit() {
+        const currentPage = getCurrentPageName(); // 当前页面名称（如"首页"）
+        const now = Date.now(); // 当前时间戳
+
+        // 从本地存储获取已有记录
+        let historyRecords = localStorage.getItem('pageHistory');
+        historyRecords = historyRecords ? JSON.parse(historyRecords) : [];
+
+        // 检查是否已有该页面的记录
+        const pageIndex = historyRecords.findIndex(item => item.pageName === currentPage);
+
+        if (pageIndex > -1) {
+            // 已有记录：更新最后访问时间和访问次数
+            historyRecords[pageIndex].lastVisitTime = now;
+            historyRecords[pageIndex].visitCount += 1;
+        } else {
+            // 新记录：添加完整信息
+            historyRecords.push({
+                pageName: currentPage,
+                firstVisitTime: now, // 首次访问时间
+                lastVisitTime: now,  // 最后访问时间
+                visitCount: 1        // 访问次数
+            });
+        }
+
+        // 保存更新后的记录到本地存储
+        localStorage.setItem('pageHistory', JSON.stringify(historyRecords));
+    }
+</script>
+</body>
+</html>

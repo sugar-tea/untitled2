@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>建筑网站</title>
+    <link rel="stylesheet" href="common.css">
+    <style>
+        .login-box {
+            max-width: 400px;
+            margin: 5rem auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .login-box h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #8c1f1f;
+        }
+        .form-item {
+            margin-bottom: 1rem;
+        }
+        .form-item label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .form-item input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        .btn {
+            width: 100%;
+            padding: 0.9rem;
+            background: #8c1f1f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+        .btn:hover {
+            background: #a82c2c;
+        }
+        .link {
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .link a {
+            color: #8c1f1f;
+            text-decoration: none;
+        }
+        .tip {
+            color: #5cb85c;
+            text-align: center;
+            margin-top: 1rem;
+            height: 1rem;
+        }
+        .safe-tip {
+            font-size: 12px;
+            color: #999;
+            margin-top: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav">
+        <a href="index.html">首页</a>
+        <a href="overview.html">建筑总览</a>
+        <a href="category.html">建筑分类</a>
+        <a href="structure.html">结构技艺</a>
+        <a href="famous.html">经典名筑</a>
+        <a href="regional.html">地域特色</a>
+        <a href="culture.html">美学文化</a>
+        <a href="protect.html">保护传承</a>
+        <a href="about.html">关于本站</a>
+        <a href="login.html" id="loginLink">登录</a>
+        <a href="history.html" class="active">浏览记录</a>
+    </div>
+</header>
+
+<div class="login-box">
+    <h2>用户注册</h2>
+    <div class="form-item">
+        <label>用户名</label>
+        <input type="text" id="username" placeholder="设置用户名（4-16位字母/数字）">
+        <div class="safe-tip">用户名仅支持字母、数字，长度4-16位</div>
+    </div>
+    <div class="form-item">
+        <label>密码</label>
+        <input type="password" id="password" placeholder="设置密码（不少于6位）">
+        <div class="safe-tip">密码长度不少于6位，建议包含字母+数字</div>
+    </div>
+    <div class="form-item">
+        <label>确认密码</label>
+        <input type="password" id="repassword" placeholder="再次输入密码">
+    </div>
+    <button class="btn" onclick="userRegister()">注册</button>
+    <div class="tip" id="tip"></div>
+    <div class="link">已有账号？<a href="login.html">去登录</a></div>
+</div>
+
+<script>
+    // XSS过滤
+    function xssFilter(str) {
+        if (!str) return '';
+        return str.replace(/<|>|"|'|&/g, function(match) {
+            const map = {
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;',
+                '&': '&amp;'
+            };
+            return map[match];
+        });
+    }
+
+    // 密码加密
+    function encryptPassword(pwd) {
+        let hash = 0;
+        for (let i = 0; i < pwd.length; i++) {
+            const char = pwd.charCodeAt(i);
+            hash = ((hash << 5) - hash) + char;
+            hash = hash & hash;
+        }
+        return Math.abs(hash).toString(16);
+    }
+
+    // 注册函数
+    function userRegister() {
+        const username = xssFilter(document.getElementById('username').value.trim());
+        const password = document.getElementById('password').value.trim();
+        const repassword = document.getElementById('repassword').value.trim();
+        const tip = document.getElementById('tip');
+
+        // 1. 空值校验
+        if (!username || !password || !repassword) {
+            tip.textContent = '请完成所有信息填写';
+            tip.style.color = '#d9534f';
+            return;
+        }
+
+        // 2. 用户名格式
+        const usernameReg = /^[a-zA-Z0-9]{4,16}$/;
+        if (!usernameReg.test(username)) {
+            tip.textContent = '用户名仅支持字母、数字，长度4-16位';
+            tip.style.color = '#d9534f';
+            return;
+        }
+
+        // 3. 密码长度
+        if (password.length < 6) {
+            tip.textContent = '密码长度不能少于6位';
+            tip.style.color = '#d9534f';
+            return;
+        }
+
+        // 4. 两次密码一致
+        if (password !== repassword) {
+            tip.textContent = '两次输入的密码不一致';
+            tip.style.color = '#d9534f';
+            return;
+        }
+
+        // 5. 加密存储
+        const encryptPwd = encryptPassword(password);
+        const user = {
+            username: username,
+            password: encryptPwd
+        };
+        localStorage.setItem('encryptUser', JSON.stringify(user));
+
+        tip.textContent = '注册成功！即将跳转到登录';
+        tip.style.color = '#5cb85c';
+        setTimeout(() => {
+            location.href = 'login.html';
+        }, 800);
+    }
+
+    // 回车触发注册
+    document.addEventListener('keydown', function(e) {
+        if (e.keyCode === 13) {
+            e.preventDefault();
+            userRegister();
+        }
+    });
+</script>
+
+</body>
+</html>

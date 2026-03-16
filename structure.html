@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>木构架体系 - 徽州古代建筑数字博物馆</title>
+    <link rel="stylesheet" href="common.css">
+    <style>
+        /* 全局基础 - 柔和底色+舒适行高 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            line-height: 1.8;
+            font-family: "Microsoft YaHei", "SimSun", sans-serif;
+        }
+        body {
+            background-color: #f5f2ed;
+            color: #333;
+            padding-bottom: 3rem;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        /* 主标题 - 居中+徽派红点缀+装饰线 */
+        .section h2 {
+            text-align: center;
+            color: #8c1f1f;
+            font-size: 2.4rem;
+            margin: 2rem 0 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        .section h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #8c1f1f, transparent);
+            border-radius: 2px;
+        }
+
+        /* 核心布局规则：单列大板块 + 双列小板块 */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr; /* 默认单列 */
+            gap: 4rem; /* 板块间距 */
+            margin-bottom: 4rem;
+        }
+        /* 双列布局：专门给内容少的板块用 */
+        .grid-2-col {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+        }
+
+        /* 核心板块 - 圆角卡片+轻阴影+悬浮抬升 */
+        .tech-section {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            height: 100%; /* 保证双列卡片高度一致 */
+        }
+        .tech-section:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 12px 24px rgba(140,31,31,0.12);
+        }
+
+        /* 板块标题 - 徽派红+左侧竖线装饰+图标点缀 */
+        .tech-section h3 {
+            color: #8c1f1f;
+            font-size: 1.7rem;
+            margin-bottom: 1.8rem;
+            padding-left: 1rem;
+            border-left: 4px solid #8c1f1f;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .tech-section h3::before {
+            content: "🏮";
+            font-size: 1.5rem;
+        }
+
+        /* 文字内容 - 边距+首行缩进 */
+        .text-content {
+            margin-bottom: 2rem;
+        }
+        .text-content p {
+            text-indent: 2em;
+            margin-bottom: 1rem;
+        }
+
+        /* 单图容器 - 不规则圆角+悬浮缩放+轻微旋转 */
+        .single-img-container {
+            border-radius: 16px 8px 20px 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.5s ease;
+            margin: 0 auto;
+            max-width: 100%; /* 适配双列宽度 */
+            /* 图片容器比例控制 */
+            aspect-ratio: 16/9; /* 常用图片比例，可根据实际调整 */
+            max-height: 350px; /* 限制最大高度，避免过长 */
+        }
+        .tech-section .single-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 裁剪多余部分，保持比例 */
+            object-position: center; /* 居中裁剪，保留核心内容 */
+        }
+        .single-img-container:hover {
+            transform: scale(1.02) rotate(1deg);
+            box-shadow: 0 8px 20px rgba(140,31,31,0.15);
+        }
+
+        /* 多图网格 - 错落布局+不同圆角+自适应 */
+        .multi-img-grid {
+            display: grid;
+            gap: 1.8rem;
+            margin: 0 auto;
+        }
+        /* 2图错落网格 */
+        .grid-2 {
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+        }
+        /* 3图三角错落网格 */
+        .grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: auto auto;
+        }
+        .grid-3 .multi-img-item:nth-child(2) {
+            grid-row: span 2;
+            transform: translateY(1rem);
+        }
+        /* 多图卡片 - 不同圆角+悬浮动效+阴影渐变 */
+        .multi-img-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+            transition: all 0.4s ease;
+            position: relative;
+            /* 多图卡片比例控制 */
+            aspect-ratio: 4/3; /* 方形偏宽的比例，适配建筑图片 */
+            max-height: 400px; /* 限制最大高度 */
+        }
+        /* 每个卡片不同圆角，增加趣味 */
+        .multi-img-item:nth-child(1) {border-radius: 16px 8px 16px 8px;}
+        .multi-img-item:nth-child(2) {border-radius: 8px 16px 8px 16px;}
+        .multi-img-item:nth-child(3) {border-radius: 16px 8px 8px 16px;}
+        .multi-img-item:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 8px 18px rgba(140,31,31,0.1);
+        }
+        .multi-img-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 关键：保持比例裁剪，不拉伸 */
+            object-position: center; /* 裁剪时保留图片中心区域 */
+        }
+        /* 3图网格中间卡片特殊比例（纵向更长） */
+        .grid-3 .multi-img-item:nth-child(2) {
+            aspect-ratio: 3/4; /* 纵向比例 */
+            max-height: 480px;
+        }
+
+        /* 图片说明 - 半透明背景+底部悬浮+圆角 */
+        .img-caption {
+            text-align: center;
+            padding: 0.9rem;
+            font-size: 0.95rem;
+            color: #555;
+            background-color: #f9f9f9;
+            border-top: 1px solid #eee;
+        }
+
+        /* 折叠展开按钮 - 趣味交互 */
+        .toggle-btn {
+            display: block;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1.5rem;
+            background-color: #8c1f1f;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        .toggle-btn:hover {
+            background-color: #a83232;
+            transform: scale(1.05);
+        }
+
+        /* 美学总结 - 背景点缀+图标列表 */
+        .summary-section {
+            background: linear-gradient(10deg, white 95%, #f0e6d6 95%);
+        }
+        .summary-section ul {
+            margin: 1.5rem 0 2rem 2rem;
+            list-style: none;
+        }
+        .summary-section li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .summary-section li::before {
+            content: "🎨";
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* 回到顶部 - 圆形悬浮+跳动动效 */
+        .back-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            text-align: center;
+            background-color: #8c1f1f;
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(140,31,31,0.3);
+            transition: all 0.3s ease;
+            z-index: 999;
+            animation: bounce 2s infinite alternate;
+        }
+        @keyframes bounce {
+            0% {transform: translateY(0);}
+            100% {transform: translateY(-8px);}
+        }
+        .back-top:hover {
+            background-color: #a83232;
+            transform: scale(1.1);
+            animation: none;
+        }
+
+        /* 页脚 - 徽派红+轻微投影 */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #8c1f1f;
+            color: white;
+            margin-top: 2rem;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* 响应式适配 - 小屏全部单列，保留动效 */
+        @media (max-width: 992px) {
+            .grid-2-col {
+                grid-template-columns: 1fr; /* 小屏双列变单列 */
+                gap: 4rem;
+            }
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+            .grid-3 .multi-img-item:nth-child(2) {
+                transform: translateY(0);
+                grid-row: span 1;
+                aspect-ratio: 4/3; /* 小屏恢复横向比例 */
+                max-height: 350px;
+            }
+            /* 小屏图片尺寸适配 */
+            .multi-img-item, .single-img-container {
+                max-height: 300px;
+            }
+            .tech-section h3 {
+                font-size: 1.5rem;
+            }
+            .section h2 {
+                font-size: 2rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .tech-section {
+                padding: 1.5rem;
+            }
+            .multi-img-grid {
+                gap: 1.2rem;
+            }
+            .single-img-container, .multi-img-item {
+                max-height: 250px; /* 手机端进一步缩小 */
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <!-- 完全保留原始导航栏 -->
+    <div class="nav">
+        <a href="index.html">首页</a>
+        <a href="overview.html">建筑总览</a>
+        <a href="category.html">建筑分类</a>
+        <a href="structure.html" class="active">结构技艺</a>
+        <a href="famous.html">经典名筑</a>
+        <a href="regional.html">地域特色</a>
+        <a href="culture.html">美学文化</a>
+        <a href="protect.html">保护传承</a>
+        <a href="about.html">关于本站</a>
+        <a href="login.html" id="loginLink">登录</a>
+        <a href="history.html">浏览记录</a>
+    </div>
+</header>
+
+<div class="container">
+    <section class="section">
+        <h2>徽州建筑木构架体系核心技艺</h2>
+
+        <!-- 单列大板块1：梁柁（内容多） -->
+        <div class="tech-section">
+            <h3>梁柁</h3>
+            <div class="text-content">
+                <p>梁柁俗称为“元宝”，由唐宋时期建筑的间柱演变而来，置于梁与枋结合处、使二者共同承重，虽仅为“方寸之间”的构件，却兼具极强的承重性与装饰性。</p>
+                <p>雕刻艺人常在此狭小空间刻出生动的图案或戏剧场景，榫卯衔接的工艺更是让其成为徽州木构架体系中稳固的核心，是古建筑千年不倒的关键之一。</p>
+            </div>
+            <div class="multi-img-grid grid-2">
+                <div class="multi-img-item">
+                    <img src=".idea/str/1.png" alt="梁柁样式1 - 雕花元宝柁">
+                    <div class="img-caption">雕花元宝柁（宗祠核心承重构件·明）</div>
+                </div>
+                <div class="multi-img-item">
+                    <img src=".idea/str/2.png" alt="梁柁样式2 - 榫卯衔接细节">
+                    <div class="img-caption">梁柁榫卯衔接（无钉固定工艺细节）</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 双列小板块：撑棋 + 雀替（内容少并排） -->
+        <div class="grid-layout grid-2-col">
+            <!-- 撑棋 -->
+            <div class="tech-section">
+                <h3>撑棋</h3>
+                <div class="text-content" id="chengqi-text">
+                    <p>撑棋亦称为“牛腿”，是建筑物外檐梁、枋柱节点下的“出挑”构件，为梁枋悬挑部位提供稳固支点，分斜杆件、三角形实木件两类。</p>
+                    <p style="display: none;" id="chengqi-more">狮形撑棋取“狮”与“事”谐音，寄托了徽州人事事平安的美好祈愿。</p>
+                </div>
+                <button class="toggle-btn" onclick="toggleContent('chengqi-more')">查看更多 ✨</button>
+                <div class="single-img-container">
+                    <img src=".idea/str/3.png" alt="撑棋 - 狮形牛腿">
+                    <div class="img-caption">狮形木撑棋（宏村承志堂外檐构件·清）</div>
+                </div>
+            </div>
+
+            <!-- 雀替 -->
+            <div class="tech-section">
+                <h3>雀替</h3>
+                <div class="text-content" id="queti-text">
+                    <p>雀替在宋《营造法式》中称绰幕枋，因“绰”与“雀”谐音得名，是明清时期梁柱节点的重要构件，可增大榫卯搭接长度、缩小梁间净跨距离。</p>
+                    <p style="display: none;" id="queti-more">徽州古建中的雀替多用浮雕与透雕工艺打造，题材以花鸟、瑞兽为主，成为建筑中极具美感的装饰亮点。</p>
+                </div>
+                <button class="toggle-btn" onclick="toggleContent('queti-more')">查看更多 ✨</button>
+                <div class="single-img-container">
+                    <img src=".idea/str/4.png" alt="雀替 - 透雕花鸟样式">
+                    <div class="img-caption">透雕花鸟雀替（西递民居梁柱节点构件）</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 单列大板块2：窗扇（内容多） -->
+        <div class="tech-section">
+            <h3>窗扇</h3>
+            <div class="text-content">
+                <p>窗扇也称窗格扇，是安装于窗框中可开合的核心构件，既承担着徽州建筑通风、采光的实用功能，又是木雕工艺的重要展示载体。</p>
+                <p>徽州匠人常以镂雕、高浮雕手法在窗扇上雕刻梅兰竹菊、山水人物、经典典故，让窗扇成为兼具实用与审美、彰显主人文化底蕴的建筑细节。</p>
+            </div>
+            <div class="multi-img-grid grid-2">
+                <div class="multi-img-item">
+                    <img src=".idea/str/5.png" alt="窗扇样式1 - 镂雕梅兰竹菊">
+                    <div class="img-caption">镂雕梅兰竹菊窗扇（徽商大宅书房窗）</div>
+                </div>
+                <div class="multi-img-item">
+                    <img src=".idea/str/6.png" alt="窗扇样式2 - 可拆卸木格扇">
+                    <div class="img-caption">可拆卸木格窗扇（适配徽州多雨气候）</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 单列大板块3：窗栏板（内容多） -->
+        <div class="tech-section">
+            <h3>窗栏板</h3>
+            <div class="text-content">
+                <p>窗栏板俗称“槛挞衣”，因与视线平齐，是徽州人最重视的建筑装饰部位，又被称为“画板”“花板”，既不影响采光，又能遮挡斜风细雨与视线。</p>
+                <p>作为徽州木雕工艺的集大成者，窗栏板的雕刻题材涵盖民间故事、吉祥图案、徽商生活场景，工艺融合镂雕、高浮雕、彩绘，繁而不乱，栩栩如生。</p>
+            </div>
+            <div class="multi-img-grid grid-3">
+                <div class="multi-img-item">
+                    <img src=".idea/str/7.png" alt="窗栏板样式1 - 西厢记故事浮雕">
+                    <div class="img-caption">西厢记故事浮雕窗栏板</div>
+                </div>
+                <div class="multi-img-item">
+                    <img src=".idea/str/8.png" alt="窗栏板样式2 - 吉祥瑞兽透雕">
+                    <div class="img-caption">蝙蝠纹瑞兽透雕窗栏板（寓意福到）</div>
+                </div>
+                <div class="multi-img-item">
+                    <img src=".idea/str/9.png" alt="窗栏板样式3 - 生活场景雕刻">
+                    <div class="img-caption">徽商生活场景彩绘窗栏板</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 单列大板块4：天井布局（内容多） -->
+        <div class="tech-section">
+            <h3>天井布局</h3>
+            <div class="text-content">
+                <p>天井是徽派建筑的“呼吸器官”，以天井为中心的高墙围合布局，是徽州人结合山地地理特征的智慧结晶，既解决了通风、采光、排水的实用问题，又蕴含着深厚的文化寓意。</p>
+                <p>“四水归堂”的设计将屋顶雨水汇聚天井，暗合徽商“肥水不流外人田”的聚财理念，同时天井能调节微气候，夏季拔风散热，冬季蓄积阳光，与当代低碳建筑理念不谋而合。</p>
+            </div>
+            <div class="multi-img-grid grid-3">
+                <div class="multi-img-item">
+                    <img src=".idea/str/10.png" alt="天井布局1 - 四水归堂经典样式">
+                    <div class="img-caption">四水归堂天井（徽商大宅核心布局）</div>
+                </div>
+                <div class="multi-img-item">
+                    <img src=".idea/str/11.png" alt="天井布局2 - 采光通风结构">
+                    <div class="img-caption">天井采光通风结构（山地建筑适配）</div>
+                </div>
+                <div class="multi-img-item">
+                    <img src=".idea/str/12.png" alt="天井布局3 - 排水系统细节">
+                    <div class="img-caption">天井暗沟蓄水池排水细节</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 单列大板块5：马头墙（内容多） -->
+        <div class="tech-section">
+            <h3>马头墙</h3>
+            <div class="text-content">
+                <p>马头墙又称“封火墙”，是徽派建筑最具辨识度的美学符号，最初为防火设计，能有效阻断木结构建筑间的火势蔓延，同时兼具防风功能，是徽州人应对村落建筑密集的实用创造。</p>
+                <p>马头墙分“二马”至“五马”数等，阶梯数越多主人家地位越显赫，“印斗式”“朝笏式”的造型寄托着仕途追求，高低错落的轮廓与山水相融，成为徽州村落独有的天际线。</p>
+            </div>
+            <div class="multi-img-grid grid-3">
+                <div class="multi-img-item">
+                    <img src=".idea/str/13.png" alt="马头墙样式1 - 五岳朝天">
+                    <div class="img-caption">五岳朝天马头墙（五阶式·显赫家族形制）</div>
+                </div>
+                <div class="multi-img-item">
+                    <img src=".idea/str/14.png" alt="马头墙样式2 - 印斗式">
+                    <div class="img-caption">印斗式马头墙（官印造型·寓意仕途顺遂）</div>
+                </div>
+                <div class="multi-img-item">
+                    <img src=".idea/str/15.png" alt="马头墙样式3 - 村落整体景观">
+                    <div class="img-caption">宏村马头墙群（山水相融的村落天际线）</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 单列大板块6：美学价值总结（内容多） -->
+        <div class="tech-section summary-section">
+            <h3>徽州木构架体系的美学价值总结</h3>
+            <div class="text-content">
+                <p>徽州建筑的木构架体系，将梁柁、撑棋、雀替等构件与天井、马头墙的空间布局深度融合，打破了“结构为实用，装饰为美观”的割裂，实现了<strong>工艺、空间、意境、文化</strong>的四重美学统一，成为中国传统建筑的典范。</p>
+                <ul>
+                    <li><strong>工艺之美</strong>：榫卯无钉连接、木雕精雕细琢，将工匠的力学智慧与手工技艺发挥到极致，让建筑构件兼具稳固性与艺术感；</li>
+                    <li><strong>空间之美</strong>：天井“以小见大”的布局，实现了实用功能与自然哲学的结合，让封闭的建筑空间拥有与自然对话的窗口；</li>
+                    <li><strong>意境之美</strong>：马头墙高低错落的轮廓与徽州山水相映成趣，打造出“村在山中，屋在画中”的诗意村落，彰显天人合一的审美；</li>
+                    <li><strong>文化之美</strong>：所有构件的装饰与布局皆融入徽商文化、儒家伦理、民间信仰，让建筑成为“可触摸的徽州文化”，承载着地域的精神内核。</li>
+                </ul>
+                <p>这些源于自然、融于生活的结构技艺，不仅让徽州建筑跨越百年仍屹立不倒，更为当代建筑设计提供了“因地制宜、因材施艺”的宝贵启示，让传统美学在现代依然焕发活力。</p>
+            </div>
+            <div class="single-img-container" style="max-width: 800px;">
+                <img src=".idea/str/19.jpg" alt="徽州建筑美学整体呈现">
+                <div class="img-caption">徽州建筑美学（木构架+马头墙+天井的融合之美）</div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="back-top" onclick="scrollToTop()">↑</div>
+
+<footer>
+    <p>千年营造 · 徽州古代建筑数字博物馆 © 2026 计算机设计大赛作品</p>
+</footer>
+
+<script src="common.js"></script>
+<script>
+    // 页面访问记录 - 保留原有逻辑
+    const pageNameMap = {
+        'index.html': '首页',
+        'overview.html': '建筑总览',
+        'category.html': '建筑分类',
+        'structure.html': '结构技艺',
+        'famous.html': '经典名筑',
+        'regional.html': '地域特色',
+        'culture.html': '美学文化',
+        'protect.html': '保护传承',
+        'about.html': '关于本站',
+        'login.html': '登录/注册',
+        'history.html': '浏览记录'
+    };
+    function getCurrentPageName() {
+        const path = window.location.pathname;
+        const fileName = path.split('/').pop();
+        return pageNameMap[fileName] || '未知页面';
+    }
+    function recordPageVisit() {
+        const currentPage = getCurrentPageName();
+        const now = Date.now();
+        let historyRecords = localStorage.getItem('pageHistory');
+        historyRecords = historyRecords ? JSON.parse(historyRecords) : [];
+        const pageIndex = historyRecords.findIndex(item => item.pageName === currentPage);
+        if (pageIndex > -1) {
+            historyRecords[pageIndex].lastVisitTime = now;
+            historyRecords[pageIndex].visitCount += 1;
+        } else {
+            historyRecords.push({
+                pageName: currentPage,
+                firstVisitTime: now,
+                lastVisitTime: now,
+                visitCount: 1
+            });
+        }
+        localStorage.setItem('pageHistory', JSON.stringify(historyRecords));
+    }
+    // 折叠展开交互 - 趣味功能
+    function toggleContent(id) {
+        const el = document.getElementById(id);
+        const btn = event.target;
+        if (el.style.display === 'none' || el.style.display === '') {
+            el.style.display = 'block';
+            btn.innerHTML = '收起内容 📃';
+        } else {
+            el.style.display = 'none';
+            btn.innerHTML = '查看更多 ✨';
+        }
+    }
+    // 平滑回到顶部
+    function scrollToTop() {
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+    // 页面加载初始化
+    window.onload = function() {
+        recordPageVisit();
+    };
+</script>
+</body>
+</html>

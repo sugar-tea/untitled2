@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户登录</title>
+    <link rel="stylesheet" href="common.css">
+    <style>
+        /* 新增：左右分栏布局核心样式 */
+        .login-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            display: flex;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        /* 左侧图片区域 */
+        .login-img-box {
+            flex: 1;
+            min-height: 600px;
+            background: url('.idea/zmm/denglu.jpg') no-repeat center center;
+            background-size: cover;
+            position: relative;
+        }
+
+        /* 图片区域遮罩文字（可选） */
+        .login-img-mask {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white !important;
+        }
+
+        .login-img-mask h3 {
+            color: white !important;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* 右侧登录窗口 */
+        .login-box {
+            flex: 0 0 450px;
+            background: #fff;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-box h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #8c1f1f;
+        }
+
+        .form-item {
+            margin-bottom: 1rem;
+        }
+
+        .form-item label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-item input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .verify-box {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .verify-box input {
+            flex: 1;
+        }
+
+        .verify-code {
+            width: 120px;
+            height: 45px;
+            background: #f5f5f5;
+            border-radius: 6px;
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            letter-spacing: 3px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.9rem;
+            background: #8c1f1f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: #a82c2c;
+        }
+
+        .link {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .link a {
+            color: #8c1f1f;
+            text-decoration: none;
+        }
+
+        .tip {
+            color: #d9534f;
+            text-align: center;
+            margin-top: 1rem;
+            height: 1rem;
+        }
+
+        .safe-tip {
+            font-size: 12px;
+            color: #999;
+            margin-top: 0.3rem;
+        }
+
+        /* 响应式适配：移动端堆叠布局 */
+        @media (max-width: 992px) {
+            .login-container {
+                flex-direction: column;
+                margin: 1rem;
+            }
+
+            .login-img-box {
+                min-height: 300px;
+                flex: none;
+            }
+
+            .login-box {
+                flex: none;
+                width: 100%;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="nav">
+        <a href="index.html">首页</a>
+        <a href="overview.html">建筑总览</a>
+        <a href="category.html">建筑分类</a>
+        <a href="structure.html">结构技艺</a>
+        <a href="famous.html">经典名筑</a>
+        <a href="regional.html">地域特色</a>
+        <a href="culture.html">美学文化</a>
+        <a href="protect.html">保护传承</a>
+        <a href="about.html">关于本站</a>
+        <a href="login.html" id="loginLink">登录</a>
+        <a href="history.html" class="active">浏览记录</a>
+    </div>
+</header>
+
+<!-- 新增外层容器：左右分栏 -->
+<div class="login-container">
+    <!-- 左侧图片区域 -->
+    <div class="login-img-box">
+        <div class="login-img-mask">
+            <h3>千年营造 · 徽州古代建筑</h3>
+            <p>一榫一卯藏匠心，一砖一瓦承文脉</p>
+        </div>
+    </div>
+
+    <!-- 右侧登录窗口（保留原有登录表单） -->
+    <div class="login-box">
+        <h2>用户登录</h2>
+        <div class="form-item">
+            <label>用户名</label>
+            <input type="text" id="username" placeholder="请输入用户名">
+            <div class="safe-tip">用户名仅支持字母、数字，长度4-16位</div>
+        </div>
+        <div class="form-item">
+            <label>密码</label>
+            <input type="password" id="password" placeholder="请输入密码">
+            <div class="safe-tip">密码长度不少于6位，建议包含字母+数字</div>
+        </div>
+        <div class="form-item verify-box">
+            <div>
+                <label>验证码</label>
+                <input type="text" id="verifyCode" placeholder="请输入验证码">
+            </div>
+            <div class="verify-code" id="verifyCodeBox" onclick="refreshVerifyCode()">生成验证码</div>
+        </div>
+        <button class="btn" id="loginBtn" onclick="userLogin()">登录</button>
+        <div class="tip" id="tip"></div>
+        <div class="link">还没有账号？<a href="register.html">立即注册</a></div>
+    </div>
+</div>
+
+<script>
+    // 全局变量：验证码、失败次数、倒计时
+    let currentVerifyCode = '';
+    let loginFailCount = parseInt(localStorage.getItem('loginFailCount')) || 0;
+    let lockTime = parseInt(localStorage.getItem('lockTime')) || 0;
+    const MAX_FAIL_COUNT = 5; // 最大失败次数
+    const LOCK_DURATION = 60; // 锁定60秒
+
+    // 页面加载时初始化验证码
+    window.onload = function() {
+        refreshVerifyCode();
+        checkLoginLock();
+    };
+
+    // 1. 生成随机验证码（4位数字+字母）
+    function refreshVerifyCode() {
+        const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+        let code = '';
+        for (let i = 0; i < 4; i++) {
+            code += chars[Math.floor(Math.random() * chars.length)];
+        }
+        currentVerifyCode = code;
+        document.getElementById('verifyCodeBox').textContent = code;
+    }
+
+    // 2. 检查登录锁定状态
+    function checkLoginLock() {
+        const now = Date.now() / 1000;
+        const loginBtn = document.getElementById('loginBtn');
+
+        // 如果还在锁定时间内
+        if (lockTime > now) {
+            const remainTime = Math.ceil(lockTime - now);
+            loginBtn.disabled = true;
+            loginBtn.textContent = `登录（锁定${remainTime}秒）`;
+            document.getElementById('tip').textContent = `登录失败次数过多，请${remainTime}秒后重试`;
+
+            // 倒计时解锁
+            const timer = setInterval(() => {
+                const newRemain = Math.ceil(lockTime - Date.now() / 1000);
+                if (newRemain <= 0) {
+                    clearInterval(timer);
+                    localStorage.removeItem('loginFailCount');
+                    localStorage.removeItem('lockTime');
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = '登录';
+                    document.getElementById('tip').textContent = '';
+                } else {
+                    loginBtn.textContent = `登录（锁定${newRemain}秒）`;
+                }
+            }, 1000);
+        }
+    }
+
+    // 3. XSS过滤函数（防注入）
+    function xssFilter(str) {
+        if (!str) return '';
+        return str.replace(/<|>|"|'|&/g, function(match) {
+            const map = {
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;',
+                '&': '&amp;'
+            };
+            return map[match];
+        });
+    }
+
+    // 4. 简单的密码加密（模拟哈希，前端层面）
+    function encryptPassword(pwd) {
+        // 简单的MD5模拟（实际参赛展示足够，真实项目用crypto-js）
+        let hash = 0;
+        for (let i = 0; i < pwd.length; i++) {
+            const char = pwd.charCodeAt(i);
+            hash = ((hash << 5) - hash) + char;
+            hash = hash & hash; // 转为32位整数
+        }
+        return Math.abs(hash).toString(16);
+    }
+
+    // 5. 登录核心函数（带安全校验）
+    function userLogin() {
+        const username = xssFilter(document.getElementById('username').value.trim());
+        const password = document.getElementById('password').value.trim();
+        const verifyCode = xssFilter(document.getElementById('verifyCode').value.trim()).toUpperCase();
+        const tip = document.getElementById('tip');
+        const loginBtn = document.getElementById('loginBtn');
+
+        // 防止重复点击
+        loginBtn.disabled = true;
+        setTimeout(() => {
+            loginBtn.disabled = false;
+        }, 1500);
+
+        // 0. 检查锁定状态
+        if (lockTime > Date.now() / 1000) {
+            checkLoginLock();
+            return;
+        }
+
+        // 1. 空值校验
+        if (!username || !password || !verifyCode) {
+            tip.textContent = '请完整填写所有信息';
+            refreshVerifyCode(); // 清空验证码
+            return;
+        }
+
+        // 2. 用户名格式校验
+        const usernameReg = /^[a-zA-Z0-9]{4,16}$/;
+        if (!usernameReg.test(username)) {
+            tip.textContent = '用户名仅支持字母、数字，长度4-16位';
+            refreshVerifyCode();
+            return;
+        }
+
+        // 3. 密码长度校验
+        if (password.length < 6) {
+            tip.textContent = '密码长度不能少于6位';
+            refreshVerifyCode();
+            return;
+        }
+
+        // 4. 验证码校验
+        if (verifyCode !== currentVerifyCode.toUpperCase()) {
+            tip.textContent = '验证码输入错误';
+            refreshVerifyCode(); // 刷新验证码
+            // 验证码错误也算失败次数
+            loginFailCount++;
+            localStorage.setItem('loginFailCount', loginFailCount);
+            return;
+        }
+
+        // 5. 获取加密后的用户信息
+        const user = JSON.parse(localStorage.getItem('encryptUser'));
+        if (!user) {
+            tip.textContent = '该用户未注册，请先注册';
+            refreshVerifyCode();
+            loginFailCount++;
+            localStorage.setItem('loginFailCount', loginFailCount);
+            return;
+        }
+
+        // 6. 验证用户名和加密后的密码
+        const encryptPwd = encryptPassword(password);
+        if (user.username !== username) {
+            tip.textContent = '该用户未注册，请先注册';
+            refreshVerifyCode();
+            loginFailCount++;
+            localStorage.setItem('loginFailCount', loginFailCount);
+        } else if (user.password !== encryptPwd) {
+            tip.textContent = '用户名或密码错误';
+            refreshVerifyCode();
+            loginFailCount++;
+            localStorage.setItem('loginFailCount', loginFailCount);
+        } else {
+            // 登录成功，重置失败次数
+            localStorage.removeItem('loginFailCount');
+            localStorage.removeItem('lockTime');
+            localStorage.setItem('isLogin', 'true');
+            localStorage.setItem('loginName', username);
+            tip.textContent = '登录成功，正在跳转...';
+            tip.style.color = '#5cb85c'; // 成功提示变绿色
+            setTimeout(() => {
+                location.href = 'index.html';
+            }, 800);
+            return;
+        }
+
+        // 7. 检查失败次数，超过限制则锁定
+        if (loginFailCount >= MAX_FAIL_COUNT) {
+            lockTime = Math.floor(Date.now() / 1000) + LOCK_DURATION;
+            localStorage.setItem('lockTime', lockTime);
+            checkLoginLock();
+        }
+    }
+
+    // 6. 注册页同步加密（需要同步修改 register.html，见下文）
+    // 7. 监听空格键/回车键触发登录
+    document.addEventListener('keydown', function(e) {
+        if (e.keyCode === 32 || e.keyCode === 13) {
+            e.preventDefault();
+            userLogin();
+        }
+    });
+</script>
+</body>
+</html>

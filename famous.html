@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>经典名筑 - 徽派建筑（西递·潜口民宅）</title>
+    <link rel="stylesheet" href="common.css"> <!-- 保留原有导航栏样式依赖 -->
+    <style>
+        /* 基础样式优化 - 徽派水墨风 */
+        body {
+            background-color: #f8f5f0; /* 宣纸浅米色 */
+            color: #2d3748;
+            line-height: 1.7;
+            font-family: "SimSun", "KaiTi", serif; /* 宋体/楷体贴合中式风格 */
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 容器样式 - 新增flex卡片容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* 核心：卡片行容器 - 一行两个卡片 */
+        .card-row {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        /* 卡片占比 - 一行两个，各占近50% */
+        .card-item {
+            flex: 1;
+            min-width: 300px; /* 最小宽度，防止挤变形 */
+        }
+
+        /* 视频头部区域 */
+        .video-header {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            margin: 40px 0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+        .video-header video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .video-mask {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+        }
+        .video-title {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            font-family: "KaiTi", serif;
+        }
+        .video-subtitle {
+            font-size: 18px;
+            max-width: 800px;
+            line-height: 1.5;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+        }
+        .video-controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 12px;
+        }
+        .video-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.8);
+            color: #2d3748;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .video-btn:hover {
+            background: #e8c890;
+            color: #fff;
+        }
+
+        /* 快速导航 */
+        .quick-nav {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            padding: 12px 0;
+            margin: 20px 0 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            z-index: 99;
+            width: 100%;
+        }
+        .quick-nav ul {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .quick-nav a {
+            color: #2d3748;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        .quick-nav a:hover {
+            background: #e8c890;
+            color: #fff;
+        }
+
+        /* 板块标题 */
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #2c3e50;
+            margin: 60px 0 40px;
+            position: relative;
+            padding-bottom: 15px;
+            font-family: "KaiTi", serif;
+        }
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #8e7d60; /* 徽派木色 */
+        }
+        .section-subtitle {
+            font-size: 24px;
+            color: #4a5568;
+            margin: 40px 0 20px;
+            padding-left: 12px;
+            border-left: 4px solid #e8c890;
+        }
+
+        /* 建筑卡片核心样式 - 分明清园视觉区分 */
+        .building-card {
+            background-color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%; /* 关键：让一行的两个卡片高度一致 */
+        }
+        .building-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        /* 明园卡片风格 - 古朴米色 */
+        .ming-card {
+            border-top: 4px solid #d4b886;
+        }
+        /* 清园卡片风格 - 清秀灰色 */
+        .qing-card {
+            border-top: 4px solid #8e7d60;
+        }
+        .building-card img {
+            width: 100%;
+            height: 300px; /* 适配一行两列，适当降低图片高度 */
+            object-fit: cover; /* 图片等比缩放，不拉伸 */
+            filter: sepia(10%); /* 轻微复古滤镜贴合徽派风格 */
+        }
+        /* 多图卡片样式 - 一行两图 */
+        .multi-img {
+            display: flex;
+            width: 100%;
+            height: 300px; /* 与单图高度一致 */
+        }
+        .multi-img img {
+            width: 50%;
+            height: 100%;
+            border: none;
+            filter: sepia(10%);
+        }
+        .building-card h3 {
+            font-size: 20px; /* 适配卡片宽度，微调字体 */
+            color: #2c3e50;
+            padding: 18px 20px 8px;
+            border-bottom: 1px solid #f0ece5;
+            font-family: "KaiTi", serif;
+            margin: 0;
+        }
+        .building-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            background: #faf7f2;
+            color: #8e7d60;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: 8px;
+        }
+        .building-info {
+            padding: 15px 20px 25px;
+        }
+
+        /* 详情样式优化 */
+        .building-detail {
+            margin: 15px 0;
+            padding: 12px;
+            background-color: #faf7f2;
+            border-left: 4px solid #8e7d60;
+            border-radius: 0 8px 8px 0;
+            font-size: 14px;
+        }
+        .cultural-value {
+            color: #555;
+            line-height: 1.8;
+            text-indent: 2em;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        /* --- 新增：文化价值总结 左图右文 布局样式 --- */
+        .summary-layout {
+            display: flex;
+            background-color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+        .summary-img {
+            flex: 0 0 50%; /* 图片占50%宽度 */
+        }
+        .summary-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(10%);
+        }
+        .summary-text {
+            flex: 1;
+            padding: 30px 40px;
+            display: flex;
+            align-items: center;
+        }
+        .summary-text .cultural-value {
+            font-size: 16px;
+            margin: 0;
+        }
+
+        /* 回到顶部按钮 */
+        .back-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: #8c1f1f;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            transition: background-color 0.3s ease;
+            border: none;
+            font-size: 18px;
+            z-index: 999;
+        }
+        .back-top:hover {
+            background-color: #e8c890;
+            color: #8c1f1f;
+        }
+
+        /* 页脚样式 */
+        footer {
+            background-color: #8c1f1f;
+            color: #f8f9fa;
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 60px;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        /* 响应式适配 - 移动端一行一个卡片 */
+        @media (max-width: 768px) {
+            .video-header {
+                height: 280px;
+            }
+            .video-title {
+                font-size: 28px;
+            }
+            .video-subtitle {
+                font-size: 14px;
+                padding: 0 20px;
+            }
+            /* 移动端卡片图片高度 */
+            .building-card img, .multi-img {
+                height: 200px;
+            }
+            .building-card h3 {
+                font-size: 18px;
+                padding: 15px 18px 8px;
+            }
+            .building-info {
+                padding: 12px 18px 20px;
+            }
+            .section-title {
+                font-size: 26px;
+            }
+            .section-subtitle {
+                font-size: 20px;
+            }
+            .back-top {
+                width: 40px;
+                height: 40px;
+                bottom: 20px;
+                right: 20px;
+            }
+            .quick-nav ul {
+                gap: 10px;
+            }
+            .quick-nav a {
+                padding: 6px 12px;
+                font-size: 14px;
+            }
+            /* 移动端取消行布局，单个卡片占满 */
+            .card-row {
+                gap: 20px;
+            }
+            .card-item {
+                min-width: 100%;
+            }
+            /* 移动端总结布局改为 上图下文 */
+            .summary-layout {
+                flex-direction: column;
+            }
+            .summary-text {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <!-- 保留原有导航栏 -->
+    <div class="nav">
+        <a href="index.html">首页</a>
+        <a href="overview.html">建筑总览</a>
+        <a href="category.html">建筑分类</a>
+        <a href="structure.html">结构技艺</a>
+        <a href="famous.html" class="active">经典名筑</a>
+        <a href="regional.html">地域特色</a>
+        <a href="culture.html">美学文化</a>
+        <a href="protect.html">保护传承</a>
+        <a href="about.html">关于本站</a>
+        <a href="login.html" id="loginLink">登录</a>
+        <a href="history.html">浏览记录</a>
+    </div>
+</header>
+
+<div class="container">
+    <!-- 视频头部区域 - 贴合PDF提及的1个视频 -->
+    <div class="video-header">
+        <video id="mainVideo" poster=".idea/fam/1.png" muted loop>
+            <source src=".idea/fam/23.mp4" type="video/mp4">
+            您的浏览器不支持视频播放
+        </video>
+        <div class="video-mask">
+            <h1 class="video-title">经典名筑——徽派建筑之西递与潜口民宅</h1>
+            <p class="video-subtitle">世界文化遗产·明代民间艺术活专著 | 西递千年徽村 · 潜口民宅明清建筑典范</p>
+        </div>
+        <div class="video-controls">
+            <button class="video-btn" id="playBtn">▶</button>
+            <button class="video-btn" id="fullscreenBtn">⛶</button>
+        </div>
+    </div>
+
+    <!-- 快速导航栏 -->
+    <div class="quick-nav">
+        <ul>
+            <li><a href="#xidi">西递古村</a></li>
+            <li><a href="#qiankou-ming">潜口民宅·明园</a></li>
+            <li><a href="#qiankou-qing">潜口民宅·清园</a></li>
+            <li><a href="#shanhua-ting">善化亭</a></li>
+            <li><a href="#summary">文化价值总结</a></li>
+        </ul>
+    </div>
+
+    <!-- 西递古村板块（4张图片 - 两行，每行两个） -->
+    <h2 class="section-title" id="xidi">西递古村 · 千年徽村活化石</h2>
+    <!-- 西递第一行：全景+胡氏宗祠 -->
+    <div class="card-row">
+        <div class="card-item">
+            <div class="building-card">
+                <img src=".idea/fam/1.png" alt="西递古村全景">
+                <h3>西递古村 <span class="building-tag">世界文化遗产 | 北宋建村</span></h3>
+                <div class="building-info">
+                    <div class="building-detail">
+                        <div>始建：北宋皇佑年间</div>
+                        <div>位置：黄山黟县西递镇</div>
+                        <div>荣誉：2000年世界文化遗产</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-item">
+            <div class="building-card">
+                <img src=".idea/fam/2.png" alt="西递胡氏宗祠">
+                <h3>胡氏宗祠 <span class="building-tag">宗族文化核心</span></h3>
+                <div class="building-info">
+                    <div class="cultural-value">
+                        胡氏家族为李昌翼后裔，宗祠是村落宗族活动核心，保留明代宗祠完整形制，见证胡氏近千年繁衍史。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 西递第二行：溪流驿站+明清民居群 -->
+    <div class="card-row">
+        <div class="card-item">
+            <div class="building-card">
+                <img src=".idea/fam/3.png" alt="西递溪流与古驿站">
+                <h3>名称由来 <span class="building-tag">西川→西递</span></h3>
+                <div class="building-info">
+                    <div class="cultural-value">
+                        古称西川，因金溪等东水西流得名；后因村西设铺递所，更名西递，是徽州古道文化重要见证。
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-item">
+            <div class="building-card">
+                <img src=".idea/fam/4.png" alt="西递明清古民居群">
+                <h3>明清民居群 <span class="building-tag">徽商大兴土木</span></h3>
+                <div class="building-info">
+                    <div class="cultural-value">
+                        明清徽商崛起，胡氏弃儒从商后大兴土木，形成如今格局，保留徽派建筑完整风貌，融徽商文化与建筑艺术。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 潜口民宅总标题 -->
+    <h2 class="section-title">潜口民宅 · 徽派建筑集中保护典范</h2>
+
+    <!-- 潜口民宅明园板块 -->
+    <h3 class="section-subtitle" id="qiankou-ming">潜口民宅·明园 | 明代古朴厚重之韵</h3>
+    <!-- 明园第一行：方氏宗祠+曹门厅（2图） -->
+    <div class="card-row">
+        <div class="card-item">
+            <div class="building-card ming-card">
+                <img src=".idea/fam/16.png" alt="方氏宗祠及石牌坊">
+                <h3>方氏宗祠 <span class="building-tag">明代1527年 | 石构典范</span></h3>
+                <div class="building-info">
+                    <div class="building-detail">
+                        <div>石牌坊建于明嘉靖丁亥年</div>
+                        <div>明代徽州石构建筑杰出代表</div>
+                        <div>现藏潜口民宅博物馆</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-item">
+            <div class="building-card ming-card">
+                <div class="multi-img">
+                    <img src=".idea/fam/17.png" alt="曹门厅全景">
+                    <img src=".idea/fam/18.png" alt="曹门厅梁架细节">
+                </div>
+                <h3>曹门厅 <span class="building-tag">明嘉靖 | 汪氏支祠</span></h3>
+                <div class="building-info">
+                    <div class="building-detail">
+                        <div>潜口明园规模较大建筑</div>
+                        <div>明代抬梁式构架典型</div>
+                        <div>原为汪氏后裔支祠</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 明园第二行：司谏第（2图）+方文泰宅 -->
+    <div class="card-row">
+        <div class="card-item">
+            <div class="building-card ming-card">
+                <div class="multi-img">
+                    <img src=".idea/fam/19.png" alt="司谏第整体外观">
+                    <img src=".idea/fam/20.png" alt="司谏第木构架特写">
+                </div>
+                <h3>司谏第 <span class="building-tag">明1495年 | 江南最早砖木</span></h3>
+                <div class="building-info">
+                    <div class="building-detail">
+                        <div>明弘治八年建造</div>
+                        <div>木构架用材宏大</div>
+                        <div>江南现存最早明代砖木建筑</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-item">
+            <div class="building-card ming-card">
+                <img src=".idea/fam/21.png" alt="方文泰宅">
+                <h3>方文泰宅 <span class="building-tag">明中叶 | 四水归堂</span></h3>
+                <div class="building-info">
+                    <div class="building-detail">
+                        <div>明代中叶砖木结构民居</div>
+                        <div>1986年拆迁至潜口保护</div>
+                        <div>徽派“四水归堂”布局典范</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 潜口民宅清园板块 -->
+    <h3 class="section-subtitle" id="qiankou-qing">潜口民宅·清园 | 清代形制功能之美</h3>
+    <!-- 清园第一行：万盛记（2图）+汪顺昌宅（2图） -->
+    <div class="card-row">
+        <div class="card-item">
+            <div class="building-card qing-card">
+                <div class="multi-img">
+                    <img src=".idea/fam/8.png" alt="万盛记商铺外观">
+                    <img src=".idea/fam/9.png" alt="万盛记后坊内部">
+                </div>
+                <h3>万盛记 <span class="building-tag">清代 | 前店后坊</span></h3>
+                <div class="building-info">
+                    <div class="building-detail">
+                        <div>通面阔10.64米，进深22.46米</div>
+                        <div>2000年从西溪南村迁建清园</div>
+                        <div>典型徽商“前店后宅”格局</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-item">
+            <div class="building-card qing-card">
+                <div class="multi-img">
+                    <img src=".idea/fam/11.png" alt="汪顺昌宅外观">
+                    <img src=".idea/fam/12.png" alt="汪顺昌宅石雕细节">
+                </div>
+                <h3>汪顺昌宅 <span class="building-tag">清代 | 风水装饰典范</span></h3>
+                <div class="building-info">
+                    <div class="building-detail">
+                        <div>2000年从辣塘村迁建清园</div>
+                        <div>里高外低，取“节节高升”</div>
+                        <div>石雕含“花开富贵”“万寿无疆”</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 清园第二行：诚仁堂（2图）+畊礼堂 -->
+    <div class="card-row">
+        <div class="card-item">
+            <div class="building-card qing-card">
+                <div class="multi-img">
+                    <img src=".idea/fam/13.png" alt="诚仁堂全景">
+                    <img src=".idea/fam/14.png" alt="诚仁堂藻井细节">
+                </div>
+                <h3>诚仁堂 <span class="building-tag">清代 | 兄弟合建</span></h3>
+                <div class="building-info">
+                    <div class="building-detail">
+                        <div>占地360㎡，建面700㎡</div>
+                        <div>清朝富豪兄弟合建，共三进</div>
+                        <div>清代大户人家宅邸典范</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-item">
+            <div class="building-card qing-card">
+                <img src=".idea/fam/15.png" alt="畊礼堂">
+                <h3>畊礼堂 <span class="building-tag">清2002迁建 | 清园最大</span></h3>
+                <div class="building-info">
+                    <div class="building-detail">
+                        <div>2002年迁建，清园最大建筑</div>
+                        <div>五开间三进两层砖木结构</div>
+                        <div>清代后期徽派建筑代表</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 善化亭板块（单独一行，居中） -->
+    <h2 class="section-title" id="shanhua-ting">善化亭 · 徽商情怀的古亭</h2>
+    <div class="card-row" style="justify-content: center;">
+        <div class="card-item" style="max-width: 500px;">
+            <div class="building-card">
+                <img src=".idea/fam/22.png" alt="善化亭">
+                <h3>善化亭 <span class="building-tag">明代 | 徽商义亭</span></h3>
+                <div class="building-info">
+                    <div class="building-detail">
+                        <div>徽商许岩保捐建，原在歙县杨充岭</div>
+                        <div>石木结合结构，供行人避雨歇脚</div>
+                        <div>体现徽商“乐善好施”的价值观</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 文化价值总结（左图右文布局） -->
+    <h2 class="section-title" id="summary">文化价值总结</h2>
+    <div class="summary-layout">
+        <div class="summary-img">
+            <img src=".idea/fam/6.png" alt="徽派建筑全景">
+        </div>
+        <div class="summary-text">
+            <div class="cultural-value">
+                西递古村作为千年徽村活化石，完整保留了明清徽派村落的整体风貌，以胡氏宗族为核心，承载了徽州宗族文化与徽商精神；潜口民宅以“异地迁建保护”为典范，明园彰显明代建筑古朴厚重、用材宏大的特质，清园体现清代建筑装饰繁复、功能多元的特点，涵盖民居、祠堂、商铺、凉亭等多元建筑类型。二者共同构成徽派建筑的核心实物样本，既是中国古建筑营造技艺的珍贵见证，也是徽州地域文化与徽商精神的活态传承。
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 回到顶部按钮 -->
+<div class="back-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
+
+<!-- 页脚 -->
+<footer>
+    <p>千年营造 · 中国古代建筑数字博物馆 © 2026 计算机设计大赛作品</p>
+</footer>
+
+<!-- 保留原有功能代码 + 新增视频控制逻辑 -->
+<script src="common.js"></script>
+<script>
+    // 视频控制逻辑
+    const video = document.getElementById('mainVideo');
+    const playBtn = document.getElementById('playBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+    playBtn.addEventListener('click', function() {
+        if (video.paused) {
+            video.play();
+            playBtn.textContent = "❚❚";
+        } else {
+            video.pause();
+            playBtn.textContent = "▶";
+        }
+    });
+
+    fullscreenBtn.addEventListener('click', function() {
+        if (video.requestFullscreen) {
+            video.requestFullscreen();
+        } else if (video.webkitRequestFullscreen) {
+            video.webkitRequestFullscreen();
+        } else if (video.msRequestFullscreen) {
+            video.msRequestFullscreen();
+        }
+    });
+
+    // 原有浏览记录功能
+    window.onload = function() {
+        recordPageVisit();
+    };
+    const pageNameMap = {
+        'index.html': '首页',
+        'overview.html': '建筑总览',
+        'category.html': '建筑分类',
+        'structure.html': '结构技艺',
+        'famous.html': '经典名筑',
+        'regional.html': '地域特色',
+        'culture.html': '美学文化',
+        'protect.html': '保护传承',
+        'about.html': '关于本站',
+        'login.html': '登录/注册',
+        'history.html': '浏览记录'
+    };
+    function getCurrentPageName() {
+        const path = window.location.pathname;
+        const fileName = path.split('/').pop();
+        return pageNameMap[fileName] || '未知页面';
+    }
+    function recordPageVisit() {
+        const currentPage = getCurrentPageName();
+        const now = Date.now();
+        let historyRecords = localStorage.getItem('pageHistory');
+        historyRecords = historyRecords ? JSON.parse(historyRecords) : [];
+        const pageIndex = historyRecords.findIndex(item => item.pageName === currentPage);
+        if (pageIndex > -1) {
+            historyRecords[pageIndex].lastVisitTime = now;
+            historyRecords[pageIndex].visitCount += 1;
+        } else {
+            historyRecords.push({
+                pageName: currentPage,
+                firstVisitTime: now,
+                lastVisitTime: now,
+                visitCount: 1
+            });
+        }
+        localStorage.setItem('pageHistory', JSON.stringify(historyRecords));
+    }
+</script>
+</body>
+</html>

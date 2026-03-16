@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地域特色</title>
+    <link rel="stylesheet" href="common.css">
+    <style>
+        /* 仅新增/修改主体样式，导航栏样式由common.css控制 */
+        body {
+            background-color: #f8f5f0;
+            color: #2d2d2d;
+            line-height: 1.6;
+            font-family: "SimSun", "Microsoft YaHei", sans-serif;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* 头图视觉区 */
+        .hero-section {
+            width: 100%;
+            height: 300px;
+            background: url(".idea/reg/47.jpg") no-repeat center center;
+            background-size: cover;
+            position: relative;
+            border-radius: 8px;
+            margin-bottom: 50px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255,255,255,0.75);
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 40px;
+            color: #2d2d2d;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            color: #8c9693;
+        }
+
+        /* 标题样式 */
+        .section h2 {
+            text-align: center;
+            font-size: 30px;
+            color: #2d2d2d;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: #c17a50;
+        }
+
+        /* 特色模块通用样式 */
+        .feature-module {
+            margin-bottom: 80px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .feature-module h3 {
+            color: #c17a50;
+            font-size: 24px;
+            margin-bottom: 30px;
+            padding-left: 10px;
+            border-left: 4px solid #c17a50;
+        }
+
+        .feature-desc {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        /* 图片画廊通用样式 */
+        .image-gallery {
+            width: 100%;
+        }
+
+        /* 1. 宏村水系 - 3张（左侧大图 + 右侧两小图上下堆叠） */
+        .hongcun-gallery {
+            display: grid;
+            grid-template-columns: 2fr 1fr; /* 改为两列：左侧大图列，右侧小图列 */
+            gap: 15px;
+        }
+        .hongcun-gallery .right-col {
+            display: grid;
+            grid-template-rows: 1fr 1fr; /* 右侧内部上下堆叠 */
+            gap: 15px;
+        }
+
+        /* 2. 马头墙 - 11张（3行网格：4+4+3） */
+        .matouqiang-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .matouqiang-gallery .row-3 {
+            grid-column: span 4;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        /* 3. 天井 - 6张（2行3列） */
+        .tianjing-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        /* 4. 榫卯结构 - 4张（2x2网格） */
+        .sunmao-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        /* 5. 徽州三雕 - 14张（4行网格：4+4+4+2） */
+        .sandiao-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .sandiao-gallery .row-2 {
+            grid-column: span 4;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        /* 6. 徽派牌坊 - 7张（3行：3+2+2） */
+        .paifang-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .paifang-gallery .row-2 {
+            grid-column: span 3;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        /* 图片项样式 */
+        .gallery-item {
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 4/3;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item .img-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 8px;
+            background-color: rgba(0,0,0,0.6);
+            color: #fff;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* 许国石坊专项区 */
+        .xuguo-section {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .xuguo-section .xuguo-img {
+            flex: 1;
+            min-width: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .xuguo-section .xuguo-img img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .xuguo-section .xuguo-content {
+            flex: 2;
+            min-width: 400px;
+        }
+
+        .xuguo-section h3 {
+            color: #c17a50;
+            font-size: 24px;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 4px solid #c17a50;
+        }
+
+        .xuguo-section p {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .xuguo-section .highlight {
+            color: #c17a50;
+            font-weight: bold;
+        }
+
+        .xuguo-section .person-title {
+            color: #8c9693;
+            font-size: 18px;
+            margin: 25px 0 15px;
+            font-weight: bold;
+        }
+
+        /* 文化总结区 */
+        .summary-section {
+            background-color: #f0ebe6;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 60px;
+            border: 1px solid #e0d8cf;
+        }
+
+        .summary-section p {
+            color: #2d2d2d;
+            font-size: 18px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .summary-section .summary-sub {
+            color: #8c9693;
+            font-size: 16px;
+        }
+
+        /* 返回顶部按钮 */
+        .back-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            text-align: center;
+            background-color: #c17a50;
+            color: #ffffff;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            font-size: 20px;
+            z-index: 999;
+        }
+
+        .back-top:hover {
+            background-color: #a06038;
+            transform: translateY(-3px);
+        }
+
+        /* 页脚样式 */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #e0d8cf;
+            font-size: 14px;
+            border-top: 1px solid #e0d8cf;
+            margin-top: 40px;
+            background-color: #8c1f1f;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 1200px) {
+            .matouqiang-gallery, .sandiao-gallery {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .matouqiang-gallery .row-3, .sandiao-gallery .row-2 {
+                grid-column: span 3;
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .paifang-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .paifang-gallery .row-2 {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 28px;
+            }
+            .section h2 {
+                font-size: 24px;
+            }
+            .feature-module {
+                padding: 20px;
+            }
+            .hongcun-gallery {
+                grid-template-columns: 1fr; /* 手机端单列 */
+            }
+            .hongcun-gallery .right-col {
+                grid-template-rows: auto;
+                grid-template-columns: 1fr;
+            }
+            .matouqiang-gallery, .tianjing-gallery, .sunmao-gallery, .sandiao-gallery, .paifang-gallery {
+                grid-template-columns: 1fr;
+            }
+            .matouqiang-gallery .row-3, .sandiao-gallery .row-2, .paifang-gallery .row-2 {
+                grid-column: span 1;
+                grid-template-columns: 1fr;
+            }
+            .xuguo-section {
+                flex-direction: column;
+                padding: 20px;
+            }
+            .xuguo-section .xuguo-img {
+                min-width: 100%;
+            }
+            .xuguo-section .xuguo-content {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- 导航栏完全保留原始结构 -->
+<header>
+    <div class="nav">
+        <a href="index.html">首页</a>
+        <a href="overview.html">建筑总览</a>
+        <a href="category.html">建筑分类</a>
+        <a href="structure.html">结构技艺</a>
+        <a href="famous.html">经典名筑</a>
+        <a href="regional.html">地域特色</a>
+        <a href="culture.html">美学文化</a>
+        <a href="protect.html">保护传承</a>
+        <a href="about.html">关于本站</a>
+        <a href="login.html" id="loginLink">登录</a>
+        <a href="history.html" class="active">浏览记录</a>
+    </div>
+</header>
+
+<div class="container">
+    <!-- 头图视觉区 -->
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>徽州地域特色——藏于建筑的千年徽韵</h1>
+            <p>山水相融·匠心雕琢·文脉传承</p>
+        </div>
+    </div>
+
+    <section class="section">
+        <h2>徽州建筑六大核心特色</h2>
+
+        <!-- 1. 村落布局·宏村水系 - 3张（左侧大图+右侧两小图上下堆叠） -->
+        <div class="feature-module">
+            <h3>村落布局·宏村水系</h3>
+            <p class="feature-desc">仿生牛形格局，山水相融因地制宜；九曲水圳引泉，防洪供水生态调节；四水归堂藏俗，惜水聚财寄托祈愿。</p>
+            <div class="image-gallery hongcun-gallery">
+                <!-- 左侧大图 -->
+                <div class="gallery-item">
+                    <img src=".idea/reg/1.jpg" alt="宏村牛形格局全景">
+                    <div class="img-caption">宏村牛形格局全景</div>
+                </div>
+                <!-- 右侧两小图上下堆叠 -->
+                <div class="right-col">
+                    <div class="gallery-item">
+                        <img src=".idea/reg/2.jpg" alt="宏村水圳">
+                        <div class="img-caption">宏村九曲水圳</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src=".idea/reg/3.jpg" alt="宏村南湖">
+                        <div class="img-caption">宏村南湖（牛肚）</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 徽派马头墙 - 11张（以下模块完全不变） -->
+        <div class="feature-module">
+            <h3>徽派马头墙</h3>
+            <p class="feature-desc">黛瓦叠檐成标识，四式分阶彰等级；青砖固墙阻烟火，四大机制护民居；徽商匠心凝形制，白墙青脊映徽州。</p>
+            <div class="image-gallery matouqiang-gallery">
+                <!-- 第一行4张 -->
+                <div class="gallery-item">
+                    <img src=".idea/reg/4.jpg" alt="朝笏式马头墙">
+                    <div class="img-caption">朝笏式马头墙</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/5.jpg" alt="鹊尾式马头墙">
+                    <div class="img-caption">鹊尾式马头墙</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/6.jpg" alt="坐吻式马头墙">
+                    <div class="img-caption">坐吻式马头墙</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/7.jpg" alt="无座式马头墙">
+                    <div class="img-caption">无座式马头墙</div>
+                </div>
+                <!-- 第二行4张 -->
+                <div class="gallery-item">
+                    <img src=".idea/reg/8.jpg" alt="宏村马头墙群">
+                    <div class="img-caption">宏村马头墙群</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/9.jpg" alt="西递马头墙">
+                    <div class="img-caption">西递马头墙</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/10.jpg" alt="婺源马头墙">
+                    <div class="img-caption">婺源马头墙</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/11.jpg" alt="呈坎马头墙">
+                    <div class="img-caption">呈坎马头墙</div>
+                </div>
+                <!-- 第三行3张 -->
+                <div class="row-3">
+                    <div class="gallery-item">
+                        <img src=".idea/reg/12.jpg" alt="马头墙细节">
+                        <div class="img-caption">马头墙砖雕细节</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src=".idea/reg/13.jpg" alt="雨后马头墙">
+                        <div class="img-caption">雨后马头墙</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src=".idea/reg/14.jpg" alt="晨雾马头墙">
+                        <div class="img-caption">晨雾中的马头墙</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 天井·四水归堂 - 6张 -->
+        <div class="feature-module">
+            <h3>天井·四水归堂</h3>
+            <p class="feature-desc">方庭天井居核心，采光通风排雨水；四水归堂聚财气，阴阳相融藏风水。</p>
+            <div class="image-gallery tianjing-gallery">
+                <div class="gallery-item">
+                    <img src=".idea/reg/15.jpg" alt="徽派天井全景">
+                    <div class="img-caption">徽派天井全景</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/16.jpg" alt="天井采光">
+                    <div class="img-caption">天井采光效果</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/17.jpg" alt="天井排水">
+                    <div class="img-caption">天井四水归堂排水</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/18.jpg" alt="古宅天井">
+                    <div class="img-caption">百年古宅天井</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/19.jpg" alt="天井绿植">
+                    <div class="img-caption">天井绿植布置</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/20.jpg" alt="天井木雕">
+                    <div class="img-caption">天井周边木雕</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. 徽州榫卯结构 - 4张 -->
+        <div class="feature-module">
+            <h3>徽州榫卯结构</h3>
+            <p class="feature-desc">凹凸相扣无钉胶，木构连接藏巧思；牢固弹性承建筑，千年技艺铸根基；徽派木筑魂之核，匠心雕琢见真章。</p>
+            <div class="image-gallery sunmao-gallery">
+                <div class="gallery-item">
+                    <img src=".idea/reg/21.jpg" alt="燕尾榫">
+                    <div class="img-caption">燕尾榫（经典榫卯）</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/22.jpg" alt="穿斗榫">
+                    <div class="img-caption">穿斗榫（木构架核心）</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/23.jpg" alt="榫卯拆解">
+                    <div class="img-caption">徽派榫卯结构拆解</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/24.jpg" alt="古建榫卯">
+                    <div class="img-caption">徽派古建榫卯实拍</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. 徽州三雕 - 14张 -->
+        <div class="feature-module">
+            <h3>徽州三雕</h3>
+            <p class="feature-desc">木雕琢梁饰庭宇，砖雕刻纹妆门楼；石雕固基塑坊柱，三雕并施凝匠心；徽匠妙手刻风华，一雕一纹皆底蕴。</p>
+            <div class="image-gallery sandiao-gallery">
+                <!-- 第一行4张（木雕） -->
+                <div class="gallery-item">
+                    <img src=".idea/reg/25.jpg" alt="木雕梁枋">
+                    <div class="img-caption">木雕·梁枋瑞兽纹</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/26.jpg" alt="木雕窗棂">
+                    <div class="img-caption">木雕·窗棂花鸟纹</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/27.jpg" alt="木雕雀替">
+                    <div class="img-caption">木雕·雀替卷草纹</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/28.jpg" alt="木雕床榻">
+                    <div class="img-caption">木雕·床榻人物纹</div>
+                </div>
+                <!-- 第二行4张（砖雕） -->
+                <div class="gallery-item">
+                    <img src=".idea/reg/29.jpg" alt="砖雕门楼">
+                    <div class="img-caption">砖雕·门楼全景</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/30.jpg" alt="砖雕照壁">
+                    <div class="img-caption">砖雕·照壁吉祥纹</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/31.jpg" alt="砖雕细节">
+                    <div class="img-caption">砖雕·细节特写</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/32.jpg" alt="砖雕花鸟">
+                    <div class="img-caption">砖雕·花鸟纹</div>
+                </div>
+                <!-- 第三行4张（石雕） -->
+                <div class="gallery-item">
+                    <img src=".idea/reg/33.jpg" alt="石雕柱础">
+                    <div class="img-caption">石雕·柱础兽纹</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/34.jpg" alt="石雕牌坊">
+                    <div class="img-caption">石雕·牌坊纹饰</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/35.jpg" alt="石雕栏板">
+                    <div class="img-caption">石雕·栏板祥云纹</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/36.jpg" alt="石雕石狮">
+                    <div class="img-caption">石雕·石狮</div>
+                </div>
+                <!-- 第四行2张（合集） -->
+                <div class="row-2">
+                    <div class="gallery-item">
+                        <img src=".idea/reg/37.jpg" alt="三雕合集">
+                        <div class="img-caption">徽州三雕全景合集</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src=".idea/reg/38.jpg" alt="三雕工艺">
+                        <div class="img-caption">三雕传统工艺展示</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. 明清徽派牌坊 - 7张 -->
+        <div class="feature-module">
+            <h3>明清徽派牌坊</h3>
+            <p class="feature-desc">青石筑坊无钉铆，轴对称形制规整；忠孝节义镌石上，宗法文化凝坊间；皖韵石坊立村口，一坊一史藏徽州。</p>
+            <div class="image-gallery paifang-gallery">
+                <!-- 第一行3张 -->
+                <div class="gallery-item">
+                    <img src=".idea/reg/39.jpg" alt="棠樾牌坊群">
+                    <div class="img-caption">棠樾牌坊群（全景）</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/40.jpg" alt="许国石坊">
+                    <div class="img-caption">许国石坊（八脚楼）</div>
+                </div>
+                <div class="gallery-item">
+                    <img src=".idea/reg/41.jpg" alt="贞节牌坊">
+                    <div class="img-caption">贞节牌坊（典型形制）</div>
+                </div>
+                <!-- 第二行2张 -->
+                <div class="row-2">
+                    <div class="gallery-item">
+                        <img src=".idea/reg/42.jpg" alt="牌坊石雕">
+                        <div class="img-caption">牌坊石雕细节</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src=".idea/reg/43.jpg" alt="村口牌坊">
+                        <div class="img-caption">徽州村口牌坊</div>
+                    </div>
+                </div>
+                <!-- 第三行2张 -->
+                <div class="row-2">
+                    <div class="gallery-item">
+                        <img src=".idea/reg/44.jpg" alt="牌坊铭文">
+                        <div class="img-caption">牌坊铭文石刻</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src=".idea/reg/45.jpg" alt="古牌坊全景">
+                        <div class="img-caption">明清古牌坊全景</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 许国石坊专项区 -->
+        <div class="xuguo-section">
+            <div class="xuguo-img">
+                <img src=".idea/reg/46.jpg" alt="许国石坊">
+            </div>
+            <div class="xuguo-content">
+                <h3>许国石坊——徽州石牌坊巅峰之作</h3>
+                <p>许国石坊，又名大士坊，俗称<span class="highlight">八脚楼</span>，明万历二年（1584）动工建造，青石（后为茶石）打造，八脚形平面，南北二面作二柱三楼式，东西二面作四柱三楼冲天式，结构坚固，造型丰满。坊施以仿构建筑的技法，为徽州石牌坊中最经典的代表综合体，集石题造刻技艺的最高水平，其四柱三楼冲天柱石坊形制，垂明清数百年，在石建筑史上占有突出地位，<span class="highlight">全国独一无二</span>。</p>
+                <div class="person-title">人物小传</div>
+                <p>许国（1527-1596），字维桢，明嘉靖四十四年（1565）进士。万历十一年（1583），许国以礼部尚书兼东阁大学士入参机务。万历十二年，因<span class="highlight">平叛有功</span>，晋少保兼太子太保、礼部尚书、武英殿大学士，遂建坊。卒赠太保，谥文穆。</p>
+            </div>
+        </div>
+
+        <!-- 文化总结区 -->
+        <div class="summary-section">
+            <p><strong>徽州地域特色，融山水之智、凝工匠之心、传宗法之脉，藏于一屋一坊、一雕一纹，为中华建筑文化之瑰宝</strong></p>
+            <p class="summary-sub">山水徽州，匠心永存</p>
+        </div>
+    </section>
+</div>
+
+<div class="back-top">↑</div>
+<footer>
+    <p>千年营造 · 中国古代建筑数字博物馆 © 2026 计算机设计大赛作品</p>
+</footer>
+
+<script src="common.js"></script>
+<script>
+    window.onload = function() {
+        // 原有初始化代码...
+        recordPageVisit();
+
+        // 返回顶部功能
+        const backTopBtn = document.querySelector('.back-top');
+        backTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 图片懒加载（可选增强）
+        const galleryImages = document.querySelectorAll('.gallery-item img');
+        if ('IntersectionObserver' in window) {
+            const imgObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.src; // 触发加载
+                        observer.unobserve(img);
+                    }
+                });
+            });
+            galleryImages.forEach(img => imgObserver.observe(img));
+        }
+    };
+
+    // 浏览记录核心函数（保留）
+    const pageNameMap = {
+        'index.html': '首页',
+        'overview.html': '建筑总览',
+        'category.html': '建筑分类',
+        'structure.html': '结构技艺',
+        'famous.html': '经典名筑',
+        'regional.html': '地域特色',
+        'culture.html': '美学文化',
+        'protect.html': '保护传承',
+        'about.html': '关于本站',
+        'login.html': '登录/注册',
+        'history.html': '浏览记录'
+    };
+
+    function getCurrentPageName() {
+        const path = window.location.pathname;
+        const fileName = path.split('/').pop();
+        return pageNameMap[fileName] || '未知页面';
+    }
+
+    function recordPageVisit() {
+        const currentPage = getCurrentPageName();
+        const now = Date.now();
+
+        let historyRecords = localStorage.getItem('pageHistory');
+        historyRecords = historyRecords ? JSON.parse(historyRecords) : [];
+
+        const pageIndex = historyRecords.findIndex(item => item.pageName === currentPage);
+
+        if (pageIndex > -1) {
+            historyRecords[pageIndex].lastVisitTime = now;
+            historyRecords[pageIndex].visitCount += 1;
+        } else {
+            historyRecords.push({
+                pageName: currentPage,
+                firstVisitTime: now,
+                lastVisitTime: now,
+                visitCount: 1
+            });
+        }
+
+        localStorage.setItem('pageHistory', JSON.stringify(historyRecords));
+    }
+</script>
+</body>
+</html>

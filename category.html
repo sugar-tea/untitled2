@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>建筑分类</title>
+    <link rel="stylesheet" href="common.css">
+    <style>
+        /* 双分类视觉卡片布局 */
+        .category-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .visual-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            height: 450px;
+        }
+        .visual-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        .visual-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7);
+            transition: filter 0.3s ease;
+        }
+        .visual-card:hover img {
+            filter: brightness(0.85);
+        }
+        .card-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.7));
+            color: white;
+        }
+        .card-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+        .card-text p {
+            font-size: 1rem;
+            line-height: 1.6;
+            max-width: 80%;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+        .card-btn {
+            padding: 0.8rem 2rem;
+            border: 2px solid white;
+            border-radius: 30px;
+            background: transparent;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .card-btn:hover {
+            background: white;
+            color: #8c1f1f;
+            font-weight: 500;
+        }
+
+        /* 图1布局样式（建筑/三雕详情通用） */
+        .hero-section {
+            margin: 2rem 0;
+        }
+        .hero-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        .hero-desc {
+            line-height: 1.8;
+            color: #333;
+            font-size: 1rem;
+        }
+        .three-card-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .feature-card {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .feature-card h4 {
+            color: #8c1f1f;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        .feature-card p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+        .feature-card button {
+            padding: 0.6rem 1.2rem;
+            background: #8c1f1f;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .feature-card button:hover {
+            background: #a83333;
+        }
+        .core-features {
+            margin: 2.5rem 0;
+        }
+        .core-features h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+        .core-features ul {
+            padding-left: 2rem;
+            line-height: 1.8;
+            color: #555;
+            font-size: 1rem;
+        }
+
+        /* 折叠详情样式（承载图2内容） */
+        .detail-section {
+            display: none;
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+        .detail-section.active {
+            display: block;
+        }
+        .detail-title {
+            font-size: 1.8rem;
+            color: #8c1f1f;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .detail-subtitle {
+            font-size: 1.4rem;
+            color: #555;
+            margin: 20px 0 10px;
+        }
+        .detail-img {
+            width: 100%;
+            border-radius: 8px;
+            margin: 15px 0;
+            max-height: 500px;
+            object-fit: cover;
+        }
+        .detail-text {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+        .detail-list {
+            padding-left: 20px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .detail-list li {
+            margin-bottom: 8px;
+        }
+        .sub-card-wrap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 20px 0;
+        }
+        .sub-card {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .sub-card h4, .sub-card h5 {
+            color: #8c1f1f;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        .back-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #8c1f1f;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        .back-btn:hover {
+            background-color: #982929;
+        }
+
+        /* 折叠面板样式（统一建筑/三雕） */
+        .detail-collapse {
+            margin: 1.5rem 0;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .collapse-header {
+            background: #f5f5f5;
+            padding: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            color: #8c1f1f;
+        }
+        .collapse-header::after {
+            content: "▼";
+            font-size: 0.9rem;
+            transition: transform 0.3s;
+        }
+        .collapse-header.active::after {
+            transform: rotate(180deg);
+        }
+        .collapse-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 1rem;
+        }
+        .collapse-content.active {
+            max-height: 2000px;
+            padding: 1.5rem;
+        }
+
+        /* 轮播图样式 */
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+        .carousel-item {
+            flex: 0 0 100%;
+            height: 100%;
+        }
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .carousel-prev {
+            left: 10px;
+        }
+        .carousel-next {
+            right: 10px;
+        }
+        .carousel-indicators {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+        }
+        .carousel-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+        .carousel-indicator.active {
+            background: white;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .three-card-container {
+                grid-template-columns: 1fr;
+            }
+            .visual-card {
+                height: 380px;
+            }
+            .card-text h3 {
+                font-size: 1.6rem;
+            }
+            .hero-img {
+                height: 280px;
+            }
+            .sub-card-wrap {
+                grid-template-columns: 1fr;
+            }
+            .carousel {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="nav">
+        <a href="index.html">首页</a>
+        <a href="overview.html">建筑总览</a>
+        <a href="category.html" class="active">建筑分类</a>
+        <a href="structure.html">结构技艺</a>
+        <a href="famous.html">经典名筑</a>
+        <a href="regional.html">地域特色</a>
+        <a href="culture.html">美学文化</a>
+        <a href="protect.html">保护传承</a>
+        <a href="about.html">关于本站</a>
+        <a href="login.html" id="loginLink">登录</a>
+        <a href="history.html">浏览记录</a>
+    </div>
+</header>
+
+<div class="container">
+    <section class="section">
+        <h2>徽派建筑与三雕艺术</h2>
+        <p style="text-align:center; color:#666; margin-bottom:2rem;">民居、祠堂、牌坊铸就建筑风骨，木雕、石雕、砖雕赋予艺术灵魂</p>
+
+        <!-- 双分类视觉卡片 -->
+        <div class="category-container">
+            <div class="visual-card" onclick="showDetail('architecture')">
+                <img src=".idea/cate/1.png" alt="徽派建筑">
+                <div class="card-text">
+                    <h3>徽派建筑</h3>
+                    <p>民居、祠堂、牌坊合称"徽州三绝"，是徽州宗法制度与营造智慧的集中体现</p>
+                    <button class="card-btn">查看详情</button>
+                </div>
+            </div>
+
+            <div class="visual-card" onclick="showDetail('carving')">
+                <img src=".idea/cate/14.png" alt="徽州三雕">
+                <div class="card-text">
+                    <h3>徽州三雕</h3>
+                    <p>木雕、石雕、砖雕融于建筑各处，是徽派建筑的艺术灵魂，工艺精湛冠绝江南</p>
+                    <button class="card-btn">查看详情</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 徽派建筑详情 -->
+        <div id="architecture" class="detail-section">
+            <h3 class="detail-title">徽派建筑 · 徽州三绝</h3>
+
+            <!-- 图1：顶部大图+简介 -->
+            <div class="hero-section">
+                <img src=".idea/cate/19.jpg" alt="徽派建筑门头" class="hero-img">
+                <p class="hero-desc">
+                    徽派建筑是中国古建筑最重要的流派之一，以"民居、祠堂、牌坊"为核心形制（合称徽州三绝），整体布局遵循天人合一、宗法礼制，
+                    建筑细节兼具实用与美学价值，是徽州地域文化的核心载体。
+                </p>
+            </div>
+
+            <!-- 图1：三卡片布局 -->
+            <div class="three-card-container">
+                <div class="feature-card">
+                    <h4>徽派民居</h4>
+                    <p>以天井为核心形成"四水归堂"格局，粉墙黛瓦、马头墙为标志性特征，是家族生活的核心空间，代表：宏村、西递古民居群。</p>
+                    <button onclick="toggleCollapse('minju')">查看核心原理</button>
+                </div>
+                <div class="feature-card">
+                    <h4>徽派祠堂</h4>
+                    <p>宗族精神核心，规制宏大、中轴对称，木雕装饰极尽华丽，代表：龙川胡氏宗祠、西递敬爱堂。</p>
+                    <button onclick="toggleCollapse('citang')">查看经典案例</button>
+                </div>
+                <div class="feature-card">
+                    <h4>徽派牌坊</h4>
+                    <p>封建荣誉的丰碑，石质为主、形制森严，代表：棠樾牌坊群、许国石坊。</p>
+                    <button onclick="toggleCollapse('paifang')">查看经典案例</button>
+                </div>
+            </div>
+
+            <!-- 图1：核心特征 -->
+            <div class="core-features">
+                <h3>核心特征</h3>
+                <ul>
+                    <li>布局：依山傍水、坐北朝南，遵循风水理念，村落与自然高度融合</li>
+                    <li>结构：木构架为主，榫卯工艺精湛，抗震性强</li>
+                    <li>外观：粉墙黛瓦、马头墙错落有致，色彩素雅统一</li>
+                    <li>空间：天井调节采光通风，形成"藏风聚气"的内部环境</li>
+                </ul>
+            </div>
+
+            <!-- 图2：民居原理折叠区（西递2张轮播，宏村2张轮播） -->
+            <div class="detail-collapse" id="minju">
+                <div class="collapse-header" onclick="toggleCollapse('minju')">
+                    徽派民居 · 家族生活的载体（核心原理）
+                </div>
+                <div class="collapse-content">
+                    <div class="detail-text">
+                        <p><strong>天井原理</strong>：明堂前的水池、湿度，通过冷热差产生气压，形成风，借助大门这个气口纳入。</p>
+                        <p>因地制宜，建筑呈现前低后高，前面开阔背靠盘山，通过过风的动能，进入屋内，再通过天井把热气排出。</p>
+                        <p>古建筑穿廊是调整气候极重要的部分，房子与房子的廊道就是天然的通风口。夏季阴凉，通过气压差产生风能，这就是"穿堂风"的由来。</p>
+                        <p>天井的地下有暗沟和地面高吸水的石材保湿，夏季的湿度通过湿度上升把湿度为凉风。冬季与地面做隔离让地面上的温度高于地下。</p>
+                    </div>
+                    <div class="sub-card-wrap">
+                        <!-- 西递轮播（2张） -->
+                        <div class="sub-card">
+                            <h5>西递</h5>
+                            <div class="carousel" id="carousel-xidi">
+                                <div class="carousel-inner">
+                                    <div class="carousel-item">
+                                        <img src=".idea/cate/1.png" alt="西递1">
+                                    </div>
+                                    <div class="carousel-item">
+                                        <img src=".idea/cate/2.png" alt="西递2">
+                                    </div>
+                                </div>
+                                <button class="carousel-btn carousel-prev" onclick="carouselPrev('carousel-xidi')">‹</button>
+                                <button class="carousel-btn carousel-next" onclick="carouselNext('carousel-xidi')">›</button>
+                                <div class="carousel-indicators">
+                                    <div class="carousel-indicator active" onclick="carouselGoTo('carousel-xidi', 0)"></div>
+                                    <div class="carousel-indicator" onclick="carouselGoTo('carousel-xidi', 1)"></div>
+                                </div>
+                            </div>
+                            <p>宗族组团式布局，天井尺寸体现宗法等级</p>
+                        </div>
+                        <!-- 宏村轮播（2张） -->
+                        <div class="sub-card">
+                            <h5>宏村</h5>
+                            <div class="carousel" id="carousel-hongcun">
+                                <div class="carousel-inner">
+                                    <div class="carousel-item">
+                                        <img src=".idea/cate/3.png" alt="宏村1">
+                                    </div>
+                                    <div class="carousel-item">
+                                        <img src=".idea/cate/4.png" alt="宏村2">
+                                    </div>
+                                </div>
+                                <button class="carousel-btn carousel-prev" onclick="carouselPrev('carousel-hongcun')">‹</button>
+                                <button class="carousel-btn carousel-next" onclick="carouselNext('carousel-hongcun')">›</button>
+                                <div class="carousel-indicators">
+                                    <div class="carousel-indicator active" onclick="carouselGoTo('carousel-hongcun', 0)"></div>
+                                    <div class="carousel-indicator" onclick="carouselGoTo('carousel-hongcun', 1)"></div>
+                                </div>
+                            </div>
+                            <p>依水而建的"牛形村落"，水系与天井结合形成独特微气候</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 图2：祠堂案例折叠区（宗祠3张轮播） -->
+            <div class="detail-collapse" id="citang">
+                <div class="collapse-header" onclick="toggleCollapse('citang')">
+                    徽派祠堂 · 宗族精神的核心（经典案例）
+                </div>
+                <div class="collapse-content">
+                    <div class="detail-text">
+                        <p>建筑布局严格遵循中轴对称，多采用"三进五开间"的宏大形制，门前常设广场或半月塘，营造肃穆氛围。内部装饰极尽华丽，尤其是木雕与彩绘，如宏村承志堂的"百子闹元宵"木雕，以精湛技艺传递忠孝节义的教化内涵。</p>
+                    </div>
+                    <div class="sub-card-wrap">
+                        <div class="sub-card">
+                            <h5>龙川胡氏宗祠</h5>
+                            <div class="carousel" id="carousel-zongci">
+                                <div class="carousel-inner">
+                                    <div class="carousel-item">
+                                        <img src=".idea/cate/5.png" alt="宗祠1">
+                                    </div>
+                                    <div class="carousel-item">
+                                        <img src=".idea/cate/6.png" alt="宗祠2">
+                                    </div>
+                                    <div class="carousel-item">
+                                        <img src=".idea/cate/7.png" alt="宗祠3">
+                                    </div>
+                                </div>
+                                <button class="carousel-btn carousel-prev" onclick="carouselPrev('carousel-zongci')">‹</button>
+                                <button class="carousel-btn carousel-next" onclick="carouselNext('carousel-zongci')">›</button>
+                                <div class="carousel-indicators">
+                                    <div class="carousel-indicator active" onclick="carouselGoTo('carousel-zongci', 0)"></div>
+                                    <div class="carousel-indicator" onclick="carouselGoTo('carousel-zongci', 1)"></div>
+                                    <div class="carousel-indicator" onclick="carouselGoTo('carousel-zongci', 2)"></div>
+                                </div>
+                            </div>
+                            <p>被誉为"木雕艺术博物馆"，木部件超2000件</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 图2：牌坊案例折叠区（牌坊3张轮播） -->
+            <div class="detail-collapse" id="paifang">
+                <div class="collapse-header" onclick="toggleCollapse('paifang')">
+                    徽派牌坊 · 封建荣誉的丰碑（经典案例）
+                </div>
+                <div class="collapse-content">
+                    <div class="detail-text">
+                        <p>牌坊是徽派建筑中最具纪念意义的类型，多用于旌表功勋、科第、德政及忠孝节义。其形制等级森严，从单间双柱到三间四柱乃至五间六柱，层数从三楼至五楼不等，如歙县许国石坊的"八角牌楼"形制，为全国孤例。材质以石料为主（如"黟县青"），辅以砖木结构，雕刻内容多为龙凤、麒麟等瑞兽及表彰文字。</p>
+                    </div>
+                    <div class="sub-card-wrap">
+                        <div class="sub-card">
+                            <h5>牌坊群</h5>
+                            <div class="carousel" id="carousel-paifang">
+                                <div class="carousel-inner">
+                                    <div class="carousel-item">
+                                        <img src=".idea/cate/8.png" alt="牌坊1">
+                                    </div>
+                                    <div class="carousel-item">
+                                        <img src=".idea/cate/9.png" alt="牌坊2">
+                                    </div>
+                                    <div class="carousel-item">
+                                        <img src=".idea/cate/10.png" alt="牌坊3">
+                                    </div>
+                                </div>
+                                <button class="carousel-btn carousel-prev" onclick="carouselPrev('carousel-paifang')">‹</button>
+                                <button class="carousel-btn carousel-next" onclick="carouselNext('carousel-paifang')">›</button>
+                                <div class="carousel-indicators">
+                                    <div class="carousel-indicator active" onclick="carouselGoTo('carousel-paifang', 0)"></div>
+                                    <div class="carousel-indicator" onclick="carouselGoTo('carousel-paifang', 1)"></div>
+                                    <div class="carousel-indicator" onclick="carouselGoTo('carousel-paifang', 2)"></div>
+                                </div>
+                            </div>
+                            <p>棠樾牌坊群7座跨越明清，许国石坊为全国唯一八角牌楼</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="javascript:hideAllDetails()" class="back-btn">返回分类首页</a>
+        </div>
+
+        <!-- 徽州三雕详情 -->
+        <div id="carving" class="detail-section">
+            <h3 class="detail-title">徽州三雕 · 建筑的艺术灵魂</h3>
+
+            <!-- 顶部大图+简介 -->
+            <div class="hero-section">
+                <img src=".idea/cate/20.png" alt="徽州三雕全景" class="hero-img">
+                <p class="hero-desc">
+                    徽州三雕（木雕、石雕、砖雕）是徽派建筑的点睛之笔，融于梁架、门窗、柱础、门楼等各处，题材丰富、工艺精湛，
+                    2006年被列入国家级非物质文化遗产名录，是徽州地域文化与审美情趣的集中体现。
+                </p>
+            </div>
+
+            <!-- 三卡片布局（木雕/石雕/砖雕） -->
+            <div class="three-card-container">
+                <div class="feature-card">
+                    <h4>木雕</h4>
+                    <p>广泛应用于民居与祠堂的梁架、门窗、栏板等部位，以浮雕、透雕技法为主，题材涵盖历史故事与神话传说。代表：西递胡氏宗祠木雕。</p>
+                    <button onclick="toggleCollapse('wood')">查看案例</button>
+                </div>
+                <div class="feature-card">
+                    <h4>石雕</h4>
+                    <p>多用于牌坊、门罩、柱础、石狮等室外构件，材质坚硬耐久，风格沉稳大气，以"剔地起突"技法营造强烈立体感。代表：鲍家花园石雕栏板。</p>
+                    <button onclick="toggleCollapse('stone')">查看案例</button>
+                </div>
+                <div class="feature-card">
+                    <h4>砖雕</h4>
+                    <p>主要用于门楼、门罩、屋脊等显眼位置，以青砖为材料，通过多层透雕形成丰富层次感，有"寸砖寸金"之说。代表：宏村南湖书院砖雕门楼。</p>
+                    <button onclick="toggleCollapse('brick')">查看案例</button>
+                </div>
+            </div>
+
+            <!-- 核心特征 -->
+            <div class="core-features">
+                <h3>三雕核心特征</h3>
+                <ul>
+                    <li>题材：以忠孝节义、渔樵耕读、神话传说、吉祥纹样为主，兼具教化与审美</li>
+                    <li>工艺：因材施艺，刀法细腻，注重细节刻画，立体感强</li>
+                    <li>风格：整体简洁大气，局部精雕细琢，与建筑整体风格高度统一</li>
+                    <li>寓意：每一处雕刻皆有吉祥寓意，如松鹤延年、龙凤呈祥、五子登科等</li>
+                </ul>
+            </div>
+
+            <!-- 木雕案例折叠区（木雕2张轮播，暗八仙1张，渔樵耕读1张） -->
+            <div class="detail-collapse" id="wood">
+                <div class="collapse-header" onclick="toggleCollapse('wood')">木雕 · 西递胡氏宗祠与经典纹样</div>
+                <div class="collapse-content">
+                    <div class="detail-text">
+                        <p>木雕广泛应用于民居与祠堂的梁架、门窗、栏板等部位，以浮雕、透雕技法为主，题材涵盖历史故事（如"桃园三结义"）、神话传说（如"八仙过海"）、花鸟虫鱼等。西递胡氏宗祠的木雕窗棂，将人物神态与场景层次刻画得栩栩如生，又通过"暗八仙""渔樵耕读"等图案传递家族价值观。</p>
+                        <p>黟县西递胡氏宗祠，又称敬爱堂，始建于明万历年间，原为胡氏十四世胡朝仕私宅，后因家族繁衍昌盛，于清乾隆年间扩建为宗祠，面积达1800平方米，成为西递现存规模最大的祠堂。</p>
+                    </div>
+                    <div class="sub-card-wrap">
+                        <!-- 木雕轮播（2张） -->
+                        <div class="sub-card">
+                            <h5>胡氏宗祠木雕</h5>
+                            <div class="carousel" id="carousel-mudiao">
+                                <div class="carousel-inner">
+                                    <div class="carousel-item">
+                                        <img src=".idea/cate/11.png" alt="木雕1">
+                                    </div>
+                                    <div class="carousel-item">
+                                        <img src=".idea/cate/12.png" alt="木雕2">
+                                    </div>
+                                </div>
+                                <button class="carousel-btn carousel-prev" onclick="carouselPrev('carousel-mudiao')">‹</button>
+                                <button class="carousel-btn carousel-next" onclick="carouselNext('carousel-mudiao')">›</button>
+                                <div class="carousel-indicators">
+                                    <div class="carousel-indicator active" onclick="carouselGoTo('carousel-mudiao', 0)"></div>
+                                    <div class="carousel-indicator" onclick="carouselGoTo('carousel-mudiao', 1)"></div>
+                                </div>
+                            </div>
+                            <p>西递胡氏宗祠核心木雕构件，工艺精湛</p>
+                        </div>
+                        <!-- 暗八仙（1张） -->
+                        <div class="sub-card">
+                            <h5>"暗八仙"纹样</h5>
+                            <img src=".idea/cate/13.png" alt="暗八仙纹样" class="detail-img" style="height:200px;">
+                            <p>"暗八仙"以八仙各自的标志性法器为创作元素，传递吉祥寓意，是中式审美"以物喻人"的典型体现。</p>
+                        </div>
+                        <!-- 渔樵耕读（1张） -->
+                        <div class="sub-card">
+                            <h5>"渔樵耕读"木雕</h5>
+                            <img src=".idea/cate/14.png" alt="渔樵耕读木雕" class="detail-img" style="height:200px;">
+                            <p>代表中国古代劳动人民的基本生活方式，象征自然、生命和智慧。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 石雕案例折叠区（1张） -->
+            <div class="detail-collapse" id="stone">
+                <div class="collapse-header" onclick="toggleCollapse('stone')">石雕 · 鲍家花园与祠堂石狮</div>
+                <div class="collapse-content">
+                    <div class="detail-text">
+                        <p>石雕多用于牌坊、门罩、柱础、石狮等室外构件，材质坚硬耐久，风格沉稳大气。黟县鲍家花园的石桥栏板，以浅浮雕技法雕刻山水花鸟，与园林景观相映成趣；祠堂门前的石狮，造型威严，既具镇宅功能，又象征家族权势。石雕工艺注重线条的力度感，如"剔地起突"技法使图案具有强烈的立体感。</p>
+                    </div>
+                    <div class="sub-card-wrap">
+                        <div class="sub-card">
+                            <h5>祠堂石狮门罩</h5>
+                            <img src=".idea/cate/15.png" alt="祠堂石狮" class="detail-img" style="height:200px;">
+                            <p>典型徽派石雕代表作，线条刚劲，造型威严</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 砖雕案例折叠区（1张） -->
+            <div class="detail-collapse" id="brick">
+                <div class="collapse-header" onclick="toggleCollapse('brick')">砖雕 · 南湖书院与门罩式大门</div>
+                <div class="collapse-content">
+                    <div class="detail-text">
+                        <p>砖雕主要用于门楼、门罩、屋脊等显眼位置，以青砖为材料，通过多层透雕形成丰富的层次感。徽派建筑的"门罩式"大门，常以砖雕装饰门楣，内容多为"福禄寿喜"吉祥图案或"郭子仪拜寿"等典故，寓意家族昌盛。砖雕工艺精细到"寸砖寸金"，如宏村南湖书院的砖雕门楼，人物衣纹流转，场景叙事完整，堪称"墙面上的浮雕画卷"。</p>
+                    </div>
+                    <div class="sub-card-wrap">
+                        <div class="sub-card">
+                            <h5>南湖书院大门</h5>
+                            <img src=".idea/cate/17.png" alt="南湖书院砖雕" class="detail-img" style="height:200px;">
+                            <p>宏村南湖书院砖雕门楼，徽派砖雕典范</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="javascript:hideAllDetails()" class="back-btn">返回分类首页</a>
+        </div>
+    </section>
+</div>
+
+<div class="back-top">↑</div>
+<footer>
+    <p>千年营造 · 中国古代建筑数字博物馆 © 2026 计算机设计大赛作品</p>
+</footer>
+<script src="common.js"></script>
+<script>
+    // 显示/隐藏详情
+    function showDetail(id) {
+        hideAllDetails();
+        document.getElementById(id).classList.add('active');
+        document.getElementById(id).scrollIntoView({behavior: 'smooth'});
+    }
+    function hideAllDetails() {
+        document.querySelectorAll('.detail-section').forEach(sec => sec.classList.remove('active'));
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    // 统一折叠面板交互
+    function toggleCollapse(id) {
+        const content = document.querySelector(`#${id} .collapse-content`);
+        const header = document.querySelector(`#${id} .collapse-header`);
+        content.classList.toggle('active');
+        header.classList.toggle('active');
+        if (content.classList.contains('active')) {
+            document.getElementById(id).scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+    }
+
+    // 轮播图核心函数
+    function initCarousel(carouselId) {
+        const carousel = document.getElementById(carouselId);
+        if (!carousel) return;
+        const inner = carousel.querySelector('.carousel-inner');
+        const items = carousel.querySelectorAll('.carousel-item');
+        const indicators = carousel.querySelectorAll('.carousel-indicator');
+        let currentIndex = 0;
+
+        // 保存当前索引到元素属性
+        carousel.setAttribute('data-current-index', currentIndex);
+
+        // 更新轮播显示
+        function updateCarousel() {
+            inner.style.transform = `translateX(-${currentIndex * 100}%)`;
+            // 更新指示器
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentIndex);
+            });
+            carousel.setAttribute('data-current-index', currentIndex);
+        }
+
+        // 上一张
+        window.carouselPrev = function(carouselId) {
+            const carousel = document.getElementById(carouselId);
+            const items = carousel.querySelectorAll('.carousel-item');
+            let currentIndex = parseInt(carousel.getAttribute('data-current-index'));
+            currentIndex = (currentIndex - 1 + items.length) % items.length;
+            carousel.setAttribute('data-current-index', currentIndex);
+            carousel.querySelector('.carousel-inner').style.transform = `translateX(-${currentIndex * 100}%)`;
+            // 更新指示器
+            carousel.querySelectorAll('.carousel-indicator').forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentIndex);
+            });
+        };
+
+        // 下一张
+        window.carouselNext = function(carouselId) {
+            const carousel = document.getElementById(carouselId);
+            const items = carousel.querySelectorAll('.carousel-item');
+            let currentIndex = parseInt(carousel.getAttribute('data-current-index'));
+            currentIndex = (currentIndex + 1) % items.length;
+            carousel.setAttribute('data-current-index', currentIndex);
+            carousel.querySelector('.carousel-inner').style.transform = `translateX(-${currentIndex * 100}%)`;
+            // 更新指示器
+            carousel.querySelectorAll('.carousel-indicator').forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentIndex);
+            });
+        };
+
+        // 跳转到指定索引
+        window.carouselGoTo = function(carouselId, index) {
+            const carousel = document.getElementById(carouselId);
+            const items = carousel.querySelectorAll('.carousel-item');
+            if (index < 0 || index >= items.length) return;
+            carousel.setAttribute('data-current-index', index);
+            carousel.querySelector('.carousel-inner').style.transform = `translateX(-${index * 100}%)`;
+            // 更新指示器
+            carousel.querySelectorAll('.carousel-indicator').forEach((indicator, i) => {
+                indicator.classList.toggle('active', i === index);
+            });
+        };
+    }
+
+    // 初始化所有轮播图
+    window.onload = function() {
+        recordPageVisit();
+        // 初始化轮播图
+        initCarousel('carousel-xidi');
+        initCarousel('carousel-hongcun');
+        initCarousel('carousel-zongci');
+        initCarousel('carousel-paifang');
+        initCarousel('carousel-mudiao');
+    };
+
+    // 页面访问记录
+    const pageNameMap = {
+        'index.html': '首页',
+        'overview.html': '建筑总览',
+        'category.html': '建筑分类',
+        'structure.html': '结构技艺',
+        'famous.html': '经典名筑',
+        'regional.html': '地域特色',
+        'culture.html': '美学文化',
+        'protect.html': '保护传承',
+        'about.html': '关于本站',
+        'login.html': '登录/注册',
+        'history.html': '浏览记录'
+    };
+    function getCurrentPageName() {
+        const path = window.location.pathname;
+        const fileName = path.split('/').pop();
+        return pageNameMap[fileName] || '未知页面';
+    }
+    function recordPageVisit() {
+        const currentPage = getCurrentPageName();
+        const now = Date.now();
+        let historyRecords = localStorage.getItem('pageHistory');
+        historyRecords = historyRecords ? JSON.parse(historyRecords) : [];
+        const pageIndex = historyRecords.findIndex(item => item.pageName === currentPage);
+        if (pageIndex > -1) {
+            historyRecords[pageIndex].lastVisitTime = now;
+            historyRecords[pageIndex].visitCount += 1;
+        } else {
+            historyRecords.push({pageName: currentPage, firstVisitTime: now, lastVisitTime: now, visitCount: 1});
+        }
+        localStorage.setItem('pageHistory', JSON.stringify(historyRecords));
+    }
+</script>
+</body>
+</html>

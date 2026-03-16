@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>建筑总览 - 徽州古代建筑数字博物馆</title>
+    <link rel="stylesheet" href="common.css">
+    <style>
+        /* 核心布局：一行两个卡片 */
+        .huizhou-feature {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 固定2列 */
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .huizhou-item {
+            background: white;
+            padding: 1.2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            min-height: 380px; /* 保证卡片高度一致 */
+        }
+        .huizhou-item:hover {
+            transform: translateY(-5px);
+        }
+        .huizhou-item h4 {
+            color: #8c1f1f;
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #f0e6d6;
+            padding-bottom: 0.5rem;
+        }
+        .huizhou-item p {
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+        }
+
+        /* 媒体容器：默认显示 */
+        .media-container {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            border-radius: 6px;
+            cursor: pointer; /* 鼠标悬浮显示手型，提示可点击放大 */
+        }
+        .media-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f8f8;
+        }
+        .media-content.active {
+            opacity: 1;
+        }
+        .media-content img,
+        .media-content video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 左右切换箭头（小图模式） */
+        .media-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            background: rgba(0,0,0,0.3);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: background 0.3s ease;
+        }
+        .media-arrow:hover {
+            background: rgba(0,0,0,0.5);
+        }
+        .media-arrow.left {
+            left: 10px;
+        }
+        .media-arrow.right {
+            right: 10px;
+        }
+
+        /* 多图切换按钮（小图模式） */
+        .media-nav {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+        .media-nav-btn {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.6);
+            cursor: pointer;
+        }
+        .media-nav-btn.active {
+            background: #8c1f1f;
+        }
+
+        /* 放大弹窗样式 */
+        .lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+        .lightbox-content img,
+        .lightbox-content video {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+        }
+        /* 弹窗内左右切换箭头 */
+        .lightbox-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10000;
+            font-size: 24px;
+        }
+        .lightbox-arrow.left {
+            left: -60px;
+        }
+        .lightbox-arrow.right {
+            right: -60px;
+        }
+
+        /* 响应式适配：小屏幕自动变1列 */
+        @media (max-width: 768px) {
+            .huizhou-feature {
+                grid-template-columns: 1fr;
+            }
+            .lightbox-arrow.left {
+                left: 10px;
+            }
+            .lightbox-arrow.right {
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="nav">
+        <a href="index.html">首页</a>
+        <a href="overview.html" class="active">建筑总览</a>
+        <a href="category.html">建筑分类</a>
+        <a href="structure.html">结构技艺</a>
+        <a href="famous.html">经典名筑</a>
+        <a href="regional.html">地域特色</a>
+        <a href="culture.html">美学文化</a>
+        <a href="protect.html">保护传承</a>
+        <a href="about.html">关于本站</a>
+        <a href="login.html" id="loginLink">登录</a>
+        <a href="history.html">浏览记录</a>
+    </div>
+</header>
+<div class="container">
+    <!-- 发展脉络部分 -->
+    <section class="section">
+        <h2>徽州建筑发展脉络</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>东晋 - 宋代</h3>
+                <p>中原建筑技艺随人口南迁传入徽州，与本土山地自然环境深度融合，初步形成徽州建筑独特雏形，风格质朴实用，适配山地地形。</p>
+            </div>
+            <div class="timeline-item">
+                <h3>明代</h3>
+                <p>徽商崛起为建筑营造奠定雄厚经济基础，<strong>马头墙、天井</strong>等徽州建筑标志性元素正式出现并定型，形制趋于成熟。</p>
+            </div>
+            <div class="timeline-item">
+                <h3>清代</h3>
+                <p>徽商财富与社会地位达到顶峰，建筑装饰极尽奢华，<strong>徽州三雕</strong>技艺炉火纯青，成为徽州建筑美学核心。</p>
+            </div>
+            <div class="timeline-item">
+                <h3>现代</h3>
+                <p>以西递、宏村成功列入世界文化遗产为标志，徽州传统建筑得到系统性保护；同时融入现代设计理念，在传承中焕发新生。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心特点部分（一行两个卡片 + 默认显示+自动播放+左右切换+放大弹窗） -->
+    <section class="section">
+        <h2>徽州建筑核心特点</h2>
+        <div class="huizhou-feature">
+            <!-- 粉墙黛瓦（3张图） -->
+            <div class="huizhou-item">
+                <h4>粉墙黛瓦</h4>
+                <p>以白墙黑瓦为核心色调，素雅大气；白墙可反射阳光、防护徽州潮湿气候，低调中尽显奢华，勾勒出雅致温婉的东方美学意境。</p>
+                <div class="media-container" id="media-powder" data-group="powder">
+                    <div class="media-content active">
+                        <img src=".idea/over/1.png" alt="粉墙黛瓦1">
+                    </div>
+                    <div class="media-content">
+                        <img src=".idea/over/2.png" alt="粉墙黛瓦2">
+                    </div>
+                    <div class="media-content">
+                        <img src=".idea/over/3.png" alt="粉墙黛瓦3">
+                    </div>
+                    <!-- 左右箭头 -->
+                    <div class="media-arrow left" data-action="prev">‹</div>
+                    <div class="media-arrow right" data-action="next">›</div>
+                    <!-- 切换按钮 -->
+                    <div class="media-nav">
+                        <span class="media-nav-btn active" data-index="0"></span>
+                        <span class="media-nav-btn" data-index="1"></span>
+                        <span class="media-nav-btn" data-index="2"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 马头墙（3张图） -->
+            <div class="huizhou-item">
+                <h4>马头墙</h4>
+                <p>徽州建筑标志性符号，兼具实用与象征意义：防火隔焰、阻挡山地强风；造型层叠错落，寄托家族步步高升的美好祝愿，也是家族地位与财富的象征。</p>
+                <div class="media-container" id="media-matou" data-group="matou">
+                    <div class="media-content active">
+                        <img src=".idea/over/4.png" alt="马头墙1">
+                    </div>
+                    <div class="media-content">
+                        <img src=".idea/over/5.png" alt="马头墙2">
+                    </div>
+                    <div class="media-content">
+                        <img src=".idea/over/6.png" alt="马头墙3">
+                    </div>
+                    <!-- 左右箭头 -->
+                    <div class="media-arrow left" data-action="prev">‹</div>
+                    <div class="media-arrow right" data-action="next">›</div>
+                    <!-- 切换按钮 -->
+                    <div class="media-nav">
+                        <span class="media-nav-btn active" data-index="0"></span>
+                        <span class="media-nav-btn" data-index="1"></span>
+                        <span class="media-nav-btn" data-index="2"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 天井院落（2张图） -->
+            <div class="huizhou-item">
+                <h4>天井院落</h4>
+                <p>核心空间布局，实现采光、通风、排水多重功能；遵循“肥水不流外人田”的民俗理念，雨水汇聚天井入宅，寓意聚财纳福。</p>
+                <div class="media-container" id="media-tianjing" data-group="tianjing">
+                    <div class="media-content active">
+                        <img src=".idea/over/7.png" alt="天井院落1">
+                    </div>
+                    <div class="media-content">
+                        <img src=".idea/over/8.png" alt="天井院落2">
+                    </div>
+                    <!-- 左右箭头 -->
+                    <div class="media-arrow left" data-action="prev">‹</div>
+                    <div class="media-arrow right" data-action="next">›</div>
+                    <!-- 切换按钮 -->
+                    <div class="media-nav">
+                        <span class="media-nav-btn active" data-index="0"></span>
+                        <span class="media-nav-btn" data-index="1"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 徽州三雕（3张图+1视频） -->
+            <div class="huizhou-item">
+                <h4>徽州三雕</h4>
+                <p>砖雕、木雕、石雕并称“徽州三雕”，融于建筑的梁、枋、窗、柱、门等各处，题材涵盖山水、人物、瑞兽、典故，工艺精湛，是徽州建筑的艺术灵魂。</p>
+                <div class="media-container" id="media-sandiao" data-group="sandiao">
+                    <div class="media-content active">
+                        <img src=".idea/over/9.png" alt="三雕1">
+                    </div>
+                    <div class="media-content">
+                        <img src=".idea/over/10.png" alt="三雕2">
+                    </div>
+                    <div class="media-content">
+                        <img src=".idea/over/11.png" alt="三雕3">
+                    </div>
+                    <div class="media-content">
+                        <video controls loop muted autoplay>
+                            <source src=".idea/over/12.mp4" type="video/mp4">
+                            您的浏览器不支持视频播放
+                        </video>
+                    </div>
+                    <!-- 左右箭头 -->
+                    <div class="media-arrow left" data-action="prev">‹</div>
+                    <div class="media-arrow right" data-action="next">›</div>
+                    <!-- 切换按钮 -->
+                    <div class="media-nav">
+                        <span class="media-nav-btn active" data-index="0"></span>
+                        <span class="media-nav-btn" data-index="1"></span>
+                        <span class="media-nav-btn" data-index="2"></span>
+                        <span class="media-nav-btn" data-index="3"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<div class="back-top">↑</div>
+<footer>
+    <p>千年营造 · 徽州古代建筑数字博物馆 © 2026 计算机设计大赛作品</p>
+</footer>
+
+<!-- 放大弹窗 -->
+<div class="lightbox-overlay" id="lightbox">
+    <div class="lightbox-content">
+        <span class="lightbox-close" id="lightboxClose">×</span>
+        <div class="lightbox-arrow left" id="lightboxPrev">‹</div>
+        <div class="lightbox-arrow right" id="lightboxNext">›</div>
+        <div id="lightboxMedia"></div>
+    </div>
+</div>
+
+<script src="common.js"></script>
+<script>
+    window.onload = function() {
+        recordPageVisit();
+        initMediaSwitch();
+        initLightbox();
+    };
+
+    const pageNameMap = {
+        'index.html': '首页',
+        'overview.html': '建筑总览',
+        'category.html': '建筑分类',
+        'structure.html': '结构技艺',
+        'famous.html': '经典名筑',
+        'regional.html': '地域特色',
+        'culture.html': '美学文化',
+        'protect.html': '保护传承',
+        'about.html': '关于本站',
+        'login.html': '登录/注册',
+        'history.html': '浏览记录'
+    };
+    function getCurrentPageName() {
+        const path = window.location.pathname;
+        const fileName = path.split('/').pop();
+        return pageNameMap[fileName] || '未知页面';
+    }
+    function recordPageVisit() {
+        const currentPage = getCurrentPageName();
+        const now = Date.now();
+        let historyRecords = localStorage.getItem('pageHistory');
+        historyRecords = historyRecords ? JSON.parse(historyRecords) : [];
+        const pageIndex = historyRecords.findIndex(item => item.pageName === currentPage);
+        if (pageIndex > -1) {
+            historyRecords[pageIndex].lastVisitTime = now;
+            historyRecords[pageIndex].visitCount += 1;
+        } else {
+            historyRecords.push({
+                pageName: currentPage,
+                firstVisitTime: now,
+                lastVisitTime: now,
+                visitCount: 1
+            });
+        }
+        localStorage.setItem('pageHistory', JSON.stringify(historyRecords));
+    }
+
+    // 小图媒体切换逻辑
+    function initMediaSwitch() {
+        document.querySelectorAll('.media-container').forEach(container => {
+            const contents = container.querySelectorAll('.media-content');
+            const navBtns = container.querySelectorAll('.media-nav-btn');
+            const arrows = container.querySelectorAll('.media-arrow');
+            let currentIndex = 0;
+
+            // 小圆点点击切换
+            navBtns.forEach((btn, index) => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation(); // 阻止触发放大弹窗
+                    switchMedia(container, index);
+                    resetAutoPlay();
+                });
+            });
+
+            // 左右箭头点击切换
+            arrows.forEach(arrow => {
+                arrow.addEventListener('click', (e) => {
+                    e.stopPropagation(); // 阻止触发放大弹窗
+                    if (arrow.dataset.action === 'prev') {
+                        currentIndex = (currentIndex - 1 + contents.length) % contents.length;
+                    } else {
+                        currentIndex = (currentIndex + 1) % contents.length;
+                    }
+                    switchMedia(container, currentIndex);
+                    resetAutoPlay();
+                });
+            });
+
+            // 自动轮播
+            function autoSwitch() {
+                currentIndex = (currentIndex + 1) % contents.length;
+                switchMedia(container, currentIndex);
+            }
+            let autoPlay = setInterval(autoSwitch, 3000);
+
+            // 重置自动播放计时
+            function resetAutoPlay() {
+                clearInterval(autoPlay);
+                autoPlay = setInterval(autoSwitch, 3000);
+            }
+        });
+    }
+
+    function switchMedia(container, index) {
+        const contents = container.querySelectorAll('.media-content');
+        const navBtns = container.querySelectorAll('.media-nav-btn');
+        // 移除所有激活状态
+        contents.forEach(item => item.classList.remove('active'));
+        navBtns.forEach(btn => btn.classList.remove('active'));
+        // 激活当前索引
+        contents[index].classList.add('active');
+        navBtns[index].classList.add('active');
+
+        // 视频自动播放处理
+        const currentContent = contents[index];
+        const video = currentContent.querySelector('video');
+        if (video) {
+            video.play().catch(err => console.log('视频自动播放失败:', err));
+        }
+    }
+
+    // 放大弹窗逻辑
+    let currentLightboxGroup = null;
+    let currentLightboxIndex = 0;
+    let lightboxMediaMap = {};
+
+    function initLightbox() {
+        const lightbox = document.getElementById('lightbox');
+        const lightboxMedia = document.getElementById('lightboxMedia');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+
+        // 收集所有媒体组
+        document.querySelectorAll('.media-container').forEach(container => {
+            const group = container.dataset.group;
+            const contents = container.querySelectorAll('.media-content');
+            lightboxMediaMap[group] = Array.from(contents).map(content => {
+                const img = content.querySelector('img');
+                const video = content.querySelector('video');
+                return img ? { type: 'img', src: img.src, alt: img.alt } :
+                    video ? { type: 'video', src: video.querySelector('source').src, alt: video.alt } : null;
+            }).filter(Boolean);
+
+            // 点击小图触发放大
+            container.addEventListener('click', () => {
+                const activeIndex = Array.from(contents).findIndex(c => c.classList.contains('active'));
+                openLightbox(group, activeIndex);
+            });
+        });
+
+        // 关闭弹窗
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        // 弹窗内左右切换
+        lightboxPrev.addEventListener('click', () => {
+            currentLightboxIndex = (currentLightboxIndex - 1 + lightboxMediaMap[currentLightboxGroup].length) % lightboxMediaMap[currentLightboxGroup].length;
+            updateLightboxMedia();
+        });
+        lightboxNext.addEventListener('click', () => {
+            currentLightboxIndex = (currentLightboxIndex + 1) % lightboxMediaMap[currentLightboxGroup].length;
+            updateLightboxMedia();
+        });
+    }
+
+    function openLightbox(group, index) {
+        currentLightboxGroup = group;
+        currentLightboxIndex = index;
+        const lightbox = document.getElementById('lightbox');
+        lightbox.style.display = 'flex';
+        updateLightboxMedia();
+    }
+
+    function closeLightbox() {
+        const lightbox = document.getElementById('lightbox');
+        lightbox.style.display = 'none';
+        document.getElementById('lightboxMedia').innerHTML = '';
+    }
+
+    function updateLightboxMedia() {
+        const lightboxMedia = document.getElementById('lightboxMedia');
+        const media = lightboxMediaMap[currentLightboxGroup][currentLightboxIndex];
+        lightboxMedia.innerHTML = '';
+
+        if (media.type === 'img') {
+            const img = document.createElement('img');
+            img.src = media.src;
+            img.alt = media.alt;
+            lightboxMedia.appendChild(img);
+        } else if (media.type === 'video') {
+            const video = document.createElement('video');
+            video.controls = true;
+            video.loop = true;
+            video.muted = true;
+            video.autoplay = true;
+            const source = document.createElement('source');
+            source.src = media.src;
+            source.type = 'video/mp4';
+            video.appendChild(source);
+            lightboxMedia.appendChild(video);
+            video.play().catch(err => console.log('视频自动播放失败:', err));
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>保护传承</title>
+    <link rel="stylesheet" href="common.css">
+    <style>
+        /* 全局红系主调 - 徽派朱砂红，适配所有主体内容 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #fff;
+            color: #333;
+            line-height: 1.8;
+            font-family: "SimSun", "Microsoft YaHei", sans-serif;
+        }
+        /* 容器样式 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        /* 主标题 - 红系下划线+红色调 */
+        .section h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #c02727; /* 主红 */
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 15px;
+            font-weight: bold;
+        }
+        .section h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: #c02727; /* 主红下划线 */
+        }
+        /* 保护板块 - 红边+红标，浅红背景层次感 */
+        .protect-section {
+            background-color: #fdf5f5; /* 浅红底，柔和不刺眼 */
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 3px 10px rgba(192, 39, 39, 0.1); /* 红系阴影 */
+            border-left: 6px solid #c02727; /* 主红左侧边，醒目 */
+        }
+        .protect-section h3 {
+            font-size: 1.5rem;
+            color: #c02727; /* 主红标题 */
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+        }
+        .protect-section h3::before {
+            content: "";
+            display: inline-block;
+            width: 10px;
+            height: 22px;
+            background-color: #e63946; /* 亮红标 */
+            margin-right: 12px;
+            border-radius: 2px;
+        }
+        /* 列表样式 - 红标点缀，浅红卡片 */
+        .protect-section ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        .protect-section ul li {
+            padding: 18px;
+            background-color: #fff;
+            border: 1px solid #f8d7d7; /* 浅红边框 */
+            border-radius: 6px;
+            position: relative;
+            padding-left: 25px;
+            transition: all 0.3s;
+        }
+        .protect-section ul li::before {
+            content: "●";
+            color: #c02727; /* 红圆点标记 */
+            position: absolute;
+            left: 8px;
+            font-size: 1.2rem;
+        }
+        .protect-section ul li:hover {
+            box-shadow: 0 2px 8px rgba(192, 39, 39, 0.2); /* 悬浮红阴影 */
+            transform: translateY(-2px);
+        }
+        /* 图片展示区 - 红边框+红系阴影，悬浮放大，自适应多图 */
+        .img-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+        }
+        .img-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(192, 39, 39, 0.15);
+            border: 2px solid #f8d7d7; /* 浅红图片边框 */
+        }
+        .img-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .img-card img:hover {
+            transform: scale(1.05);
+        }
+        .img-card p {
+            padding: 10px;
+            text-align: center;
+            background-color: #fdf5f5; /* 浅红底 */
+            font-size: 0.9rem;
+            color: #c02727; /* 红系文字 */
+            font-weight: 500;
+        }
+        /* 行动倡议区 - 替换为你提供的背景图，红渐变覆盖 */
+        .action-initiative {
+            background: linear-gradient(rgba(192, 39, 39, 0.85), rgba(153, 27, 27, 0.85)),
+            url("https://picsum.photos/id/1025/1200/400") no-repeat center center;
+            background-size: cover;
+            color: #fff;
+            padding: 70px 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 40px 0;
+            box-shadow: 0 5px 15px rgba(192, 39, 39, 0.3);
+        }
+        .action-initiative h3 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .action-initiative p {
+            font-size: 1.15rem;
+            margin-bottom: 35px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 2;
+        }
+        /* 行动按钮 - 匹配你提供的样式：白底红文字，圆角 */
+        .action-btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background-color: #fff;
+            color: #c02727; /* 白背景红文字 */
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid #fff;
+            cursor: pointer;
+        }
+        .action-btn:hover {
+            background-color: #c02727;
+            color: #fff; /* 悬浮红底白字 */
+        }
+        /* 返回顶部按钮 - 红系主调，悬浮加深 */
+        .back-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            line-height: 48px;
+            text-align: center;
+            background-color: #c02727; /* 主红按钮 */
+            color: #fff;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(192, 39, 39, 0.3);
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+        .back-top:hover {
+            background-color: #991b1b; /* 暗红悬浮 */
+            transform: translateY(-3px);
+        }
+        /* 段落文字 - 适配红系，重点红标 */
+        .protect-section p {
+            font-size: 1.05rem;
+            line-height: 2;
+            margin-bottom: 25px;
+        }
+        /* 弹窗样式 - 优雅的提示框 */
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #fff;
+            color: #c02727;
+            padding: 25px 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(192, 39, 39, 0.3);
+            font-size: 1.2rem;
+            font-weight: bold;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        .popup.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        /* 响应式适配 - 小屏自适应多图，不丢失红系风格 */
+        @media (max-width: 768px) {
+            .section h2 {
+                font-size: 1.8rem;
+            }
+            .protect-section {
+                padding: 20px;
+            }
+            .action-initiative {
+                padding: 50px 15px;
+            }
+            .action-initiative h3 {
+                font-size: 1.6rem;
+            }
+            .action-btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+            .back-top {
+                width: 42px;
+                height: 42px;
+                line-height: 42px;
+            }
+            .img-card img {
+                height: 150px;
+            }
+        }
+        @media (max-width: 480px) {
+            .img-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <!-- 导航栏完全保留原始结构，无任何修改 -->
+    <div class="nav">
+        <a href="index.html">首页</a>
+        <a href="overview.html">建筑总览</a>
+        <a href="category.html">建筑分类</a>
+        <a href="structure.html">结构技艺</a>
+        <a href="famous.html">经典名筑</a>
+        <a href="regional.html">地域特色</a>
+        <a href="culture.html">美学文化</a>
+        <a href="protect.html">保护传承</a>
+        <a href="about.html">关于本站</a>
+        <a href="login.html" id="loginLink">登录</a>
+        <a href="history.html" class="active">浏览记录</a>
+    </div>
+</header>
+
+<div class="container">
+    <section class="section">
+        <h2>徽派古建保护与传承</h2>
+
+        <!-- 现存挑战 - 8张图片 -->
+        <div class="protect-section">
+            <h3>现存挑战</h3>
+            <ul>
+                <li>自然风化、虫害、木材腐朽——徽派木构建筑占比高，皖南潮湿气候加速木构件老化</li>
+                <li>火灾、盗损、不当修缮——传统砖木结构防火性弱，部分古建因修缮不当破坏原貌</li>
+                <li>城市开发与拆建——徽州古村周边开发，部分民居、牌坊面临拆迁或环境破坏</li>
+                <li>传统工匠技艺流失——徽派三雕、榫卯营造技艺传承人减少，技艺濒临失传</li>
+            </ul>
+            <div class="img-group">
+                <div class="img-card"><img src=".idea/pro/1.jpg" alt="腐朽的徽派木构件"><p>风化腐朽的木构件</p></div>
+                <div class="img-card"><img src=".idea/pro/2.jpg" alt="虫害侵蚀的木梁"><p>虫害侵蚀的徽派木梁</p></div>
+                <div class="img-card"><img src=".idea/pro/3.jpg" alt="不当修缮的马头墙"><p>不当修缮的马头墙</p></div>
+                <div class="img-card"><img src=".idea/pro/4.jpg" alt="古建防火薄弱区域"><p>古建砖木防火薄弱区</p></div>
+                <div class="img-card"><img src=".idea/pro/5.jpg" alt="古村开发对比"><p>古村周边开发对比</p></div>
+                <div class="img-card"><img src=".idea/pro/6.jpg" alt="待保护的徽派牌坊"><p>待保护的徽派石牌坊</p></div>
+                <div class="img-card"><img src=".idea/pro/7.jpg" alt="三雕技艺老工匠"><p>三雕技艺老工匠授课</p></div>
+                <div class="img-card"><img src=".idea/pro/8.jpg" alt="空置的榫卯作坊"><p>空置的榫卯技艺作坊</p></div>
+            </div>
+        </div>
+
+        <!-- 保护意义 - 4张图片 -->
+        <div class="protect-section">
+            <h3>保护意义</h3>
+            <p>徽派建筑是徽州文化的物质载体，承载着明清徽商历史、宗法制度与东方人居智慧，是安徽地域文化的核心符号。</p>
+            <div class="img-group">
+                <div class="img-card"><img src=".idea/pro/9.jpg" alt="宏村月沼徽派民居"><p>宏村月沼人居智慧</p></div>
+                <div class="img-card"><img src=".idea/pro/10.jpg" alt="徽商故居承志堂"><p>明清徽商历史故居</p></div>
+                <div class="img-card"><img src=".idea/pro/11.jpg" alt="徽派祠堂宗法建筑"><p>徽派祠堂宗法制度</p></div>
+                <div class="img-card"><img src=".idea/pro/12.jpg" alt="徽州地域古村风貌"><p>徽州地域文化风貌</p></div>
+            </div>
+        </div>
+
+        <!-- 保护措施 - 10张图片 -->
+        <div class="protect-section">
+            <h3>保护措施</h3>
+            <ul>
+                <li>遵循“不改变文物原状”修缮——针对徽派木构、三雕、马头墙开展最小干预式修复</li>
+                <li>3D扫描、VR/AR数字化存档——对宏村、西递等古建进行数字建模，实现永久留存</li>
+                <li>立法保护与规划管控——划定徽州古村落保护范围，限制无序开发，维护整体风貌</li>
+                <li>科普教育与公众参与——通过研学、展览等形式，普及徽派建筑文化，提升保护意识</li>
+                <li>培养传统营造技艺传承人——开设徽派三雕、榫卯技艺培训班，守护非遗营造智慧</li>
+            </ul>
+            <div class="img-group">
+                <div class="img-card"><img src=".idea/pro/13.jpg" alt="三雕最小干预修复"><p>三雕最小干预式修复</p></div>
+                <div class="img-card"><img src=".idea/pro/14.jpg" alt="马头墙传统修复"><p>马头墙传统工艺修复</p></div>
+                <div class="img-card"><img src=".idea/pro/15.jpg" alt="3D扫描徽派古建"><p>3D扫描徽派古建构件</p></div>
+                <div class="img-card"><img src=".idea/pro/16.jpg" alt="VR古建数字模型"><p>VR古建数字建模界面</p></div>
+                <div class="img-card"><img src=".idea/pro/17.jpg" alt="古村保护界碑"><p>古村落保护范围界碑</p></div>
+                <div class="img-card"><img src=".idea/pro/18.jpg" alt="古建规划管控图纸"><p>古建整体规划管控图</p></div>
+                <div class="img-card"><img src=".idea/pro/19.jpg" alt="徽派古建研学"><p>学生古建研学活动</p></div>
+                <div class="img-card"><img src=".idea/pro/20.jpg" alt="徽派建筑文化展"><p>徽派建筑文化展览</p></div>
+                <div class="img-card"><img src=".idea/pro/21.jpg" alt="榫卯技艺培训"><p>榫卯技艺传承人培训</p></div>
+                <div class="img-card"><img src=".idea/pro/22.jpg" alt="砖雕技艺教学"><p>砖雕技艺手把手教学</p></div>
+            </div>
+        </div>
+
+        <!-- 我们的行动 - 4张图片 -->
+        <div class="protect-section">
+            <h3>我们的行动</h3>
+            <p>本网站以数字传播方式，聚焦安徽徽派建筑，通过可视化、动态影像等形式，让更多人认识徽派古建之美，唤起文化保护意识，助力徽州地域文化传承。</p>
+            <p>通过“技术代-文化承-才化”生态体系，推动科艺融合，培养数字能力与文化使命的复合型人才，赋能文化遗产保护的新模式。</p>
+            <div class="img-group">
+                <div class="img-card"><img src=".idea/pro/15.jpg" alt="徽派古建可视化展示"><p>徽派古建3D可视化</p></div>
+                <div class="img-card"><img src=".idea/pro/16.jpg" alt="古建动态影像制作"><p>古建文化动态影像</p></div>
+                <div class="img-card"><img src=".idea/pro/22.jpg" alt="科艺融合保护研讨"><p>科艺融合保护研讨会</p></div>
+                <div class="img-card"><img src=".idea/pro/21.jpg" alt="数字文化复合型人才培养"><p>数字文化复合型人才培养</p></div>
+            </div>
+        </div>
+
+        <!-- 行动倡议区 - 完全匹配你提供的图片样式 -->
+        <div class="action-initiative">
+            <h3>我是世界遗产守护人——古村之中守长久</h3>
+            <p>徽派古建，因守护而长存；徽州文化，因传承而鲜活。让我们一起，做徽派古建的守护者，让粉墙黛瓦的美，跨越时光，生生不息。</p>
+            <div class="action-btn" onclick="showThanks()">加入我们，共护古建</div>
+        </div>
+    </section>
+</div>
+
+<!-- 弹窗提示框 -->
+<div class="popup" id="thanksPopup">谢谢您的守护</div>
+
+<div class="back-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
+<footer>
+    <p>千年营造 · 中国古代建筑数字博物馆 © 2026 计算机设计大赛作品</p>
+</footer>
+
+<!-- 原有JS完全保留，浏览记录功能不变 -->
+<script src="common.js"></script>
+<script>
+    window.onload = function() {
+        recordPageVisit();
+    };
+
+    const pageNameMap = {
+        'index.html': '首页',
+        'overview.html': '建筑总览',
+        'category.html': '建筑分类',
+        'structure.html': '结构技艺',
+        'famous.html': '经典名筑',
+        'regional.html': '地域特色',
+        'culture.html': '美学文化',
+        'protect.html': '保护传承',
+        'about.html': '关于本站',
+        'login.html': '登录/注册',
+        'history.html': '浏览记录'
+    };
+
+    function getCurrentPageName() {
+        const path = window.location.pathname;
+        const fileName = path.split('/').pop();
+        return pageNameMap[fileName] || '未知页面';
+    }
+
+    function recordPageVisit() {
+        const currentPage = getCurrentPageName();
+        const now = Date.now();
+
+        let historyRecords = localStorage.getItem('pageHistory');
+        historyRecords = historyRecords ? JSON.parse(historyRecords) : [];
+
+        const pageIndex = historyRecords.findIndex(item => item.pageName === currentPage);
+
+        if (pageIndex > -1) {
+            historyRecords[pageIndex].lastVisitTime = now;
+            historyRecords[pageIndex].visitCount += 1;
+        } else {
+            historyRecords.push({
+                pageName: currentPage,
+                firstVisitTime: now,
+                lastVisitTime: now,
+                visitCount: 1
+            });
+        }
+
+        localStorage.setItem('pageHistory', JSON.stringify(historyRecords));
+    }
+
+    // 新增：点击按钮显示弹窗，3秒后自动消失
+    function showThanks() {
+        const popup = document.getElementById('thanksPopup');
+        popup.classList.add('show');
+        setTimeout(() => {
+            popup.classList.remove('show');
+        }, 3000);
+    }
+</script>
+</body>
+</html>

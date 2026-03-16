@@ -1,0 +1,427 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft YaHei", sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #faf6f0;
+    color: #333;
+}
+
+header {
+    background: #8c1f1f;
+    color: white;
+    padding: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    color: #ffd700;
+}
+
+.banner {
+    height: 500px;
+    display: grid;
+    place-items: center;
+    color: white;
+    text-align: center;
+    text-shadow: 0 0 10px #000;
+    background-size: cover;
+    background-position: center;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+}
+
+.section {
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.8s ease;
+}
+
+.section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section h2 {
+    font-size: 1.8rem;
+    color: #8c1f1f;
+    margin-bottom: 1rem;
+    border-left: 5px solid #8c1f1f;
+    padding-left: 10px;
+}
+
+.card,
+.building-card,
+.category-card,
+.region-card,
+.culture-item,
+.about-card,
+.tech-section,
+.protect-section {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    margin-bottom: 2rem;
+}
+
+.card:hover,
+.building-card:hover {
+    transform: translateY(-5px);
+}
+
+.card img,
+.building-card img,
+.category-card img,
+.region-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.info {
+    padding: 1.2rem;
+}
+
+.card h3,
+.building-card h3,
+.category-card h3,
+.region-card h3,
+.tech-section h3,
+.culture-item h3,
+.protect-section h3,
+.about-card h3 {
+    color: #8c1f1f;
+    margin-bottom: 0.5rem;
+}
+
+.timeline {
+    border-left: 3px solid #8c1f1f;
+    padding-left: 2rem;
+    margin: 2rem 0;
+}
+
+.timeline-item {
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: #8c1f1f;
+    border-radius: 50%;
+    position: absolute;
+    left: -2.5rem;
+    top: 5px;
+}
+
+.feature-list,
+.roof-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.feature-item,
+.roof-item {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.building-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0 1rem 1rem;
+}
+
+.quote {
+    font-style: italic;
+    color: #666;
+    border-left: 3px solid #8c1f1f;
+    padding-left: 1rem;
+    margin: 1rem 0;
+}
+
+ul {
+    padding-left: 1.5rem;
+    line-height: 1.6;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal img {
+    max-width: 90%;
+    max-height: 90%;
+    border: 3px solid white;
+    border-radius: 5px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.back-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    background: #8c1f1f;
+    color: white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0;
+    transition: 0.3s;
+    z-index: 99;
+}
+
+.back-top.show {
+    opacity: 1;
+}
+
+footer {
+    background: #8c1f1f;
+    color: white;
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 3rem;
+}
+
+/* ========== 新增：修复结构技艺页面图片遮挡样式 ========== */
+/* 结构技艺页面专属标题样式 */
+.section h2.structure-title {
+    font-size: 2.2rem;
+    text-align: center;
+    border-left: none;
+    padding-left: 0;
+    margin-bottom: 3rem;
+    position: relative;
+}
+.section h2.structure-title::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 3px;
+    background-color: #8c1f1f;
+    margin: 15px auto 0;
+}
+
+/* 构件卡片容器 */
+.huizhou-component {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin: 2.5rem 0;
+    padding: 1rem 0;
+}
+
+/* 构件卡片样式（取消overflow限制，避免遮挡） */
+.component-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.8rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: visible !important; /* 关键：允许图片超出卡片 */
+    z-index: 10;
+    border: 1px solid #f0e6d6;
+    margin-bottom: 2rem;
+}
+.component-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+.component-card h4 {
+    font-size: 1.3rem;
+    color: #8c1f1f;
+    border-bottom: 2px solid #f0e6d6;
+    padding-bottom: 0.8rem;
+    margin-bottom: 1.2rem;
+}
+.component-card p {
+    margin-bottom: 1rem;
+    color: #555;
+    line-height: 1.8;
+}
+.highlight {
+    color: #8c1f1f !important;
+    font-weight: 500;
+}
+
+/* 专项板块样式 */
+.special-section {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    margin: 3.5rem 0;
+    position: relative;
+    overflow: visible !important; /* 关键：允许图片超出板块 */
+    z-index: 10;
+    border: 1px solid #f0e6d6;
+}
+.special-section h4 {
+    font-size: 1.5rem;
+    color: #8c1f1f;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid #f0e6d6;
+}
+.special-section .sub-title {
+    color: #5a1818;
+    font-weight: 500;
+    margin: 1.5rem 0 0.8rem;
+    font-size: 1.1rem;
+}
+.special-section ul {
+    padding-left: 2rem;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 1rem;
+}
+.special-section ul li {
+    margin-bottom: 0.5rem;
+}
+
+/* 图片容器：错开叠放，避免遮挡 */
+.fan-container {
+    position: absolute;
+    top: 20% !important;
+    right: -220px !important; /* 缩小偏移，贴近卡片 */
+    transform: translateY(0) !important;
+    width: 260px;
+    height: 200px;
+    z-index: 99999 !important; /* 最高层级 */
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease-in-out;
+}
+/* 专项板块左侧显示 */
+.special-section .fan-container {
+    right: auto !important;
+    left: -220px !important;
+    top: 20% !important;
+}
+/* 悬停显示图片 */
+.component-card:hover .fan-container,
+.special-section:hover .fan-container {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* 图片样式：分层错开，避免重叠遮挡 */
+.fan-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 220px; /* 缩小图片宽度 */
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    background: white;
+    padding: 6px;
+    border: 1px solid #eee;
+    transform-origin: left center;
+    opacity: 1 !important;
+    transition: all 0.4s ease;
+}
+/* 1张图 */
+.fan-1 .fan-img:nth-child(1) {
+    transform: translate(-50%, -50%) rotate(0deg);
+}
+/* 2张图：轻微错开 */
+.fan-2 .fan-img:nth-child(1) {
+    transform: translate(-60%, -55%) rotate(-5deg);
+}
+.fan-2 .fan-img:nth-child(2) {
+    transform: translate(-40%, -45%) rotate(5deg);
+}
+/* 3张图：三层错开 */
+.fan-3 .fan-img:nth-child(1) {
+    transform: translate(-70%, -60%) rotate(-8deg);
+}
+.fan-3 .fan-img:nth-child(2) {
+    transform: translate(-50%, -50%) rotate(0deg);
+}
+.fan-3 .fan-img:nth-child(3) {
+    transform: translate(-30%, -40%) rotate(8deg);
+}
+/* 8张图：分层错开 */
+.fan-8 .fan-img:nth-child(1) { transform: translate(-80%, -70%) rotate(-15deg); }
+.fan-8 .fan-img:nth-child(2) { transform: translate(-70%, -65%) rotate(-10deg); }
+.fan-8 .fan-img:nth-child(3) { transform: translate(-60%, -60%) rotate(-5deg); }
+.fan-8 .fan-img:nth-child(4) { transform: translate(-50%, -50%) rotate(0deg); }
+.fan-8 .fan-img:nth-child(5) { transform: translate(-40%, -40%) rotate(5deg); }
+.fan-8 .fan-img:nth-child(6) { transform: translate(-30%, -35%) rotate(10deg); }
+.fan-8 .fan-img:nth-child(7) { transform: translate(-20%, -30%) rotate(15deg); }
+.fan-8 .fan-img:nth-child(8) { transform: translate(-10%, -25%) rotate(20deg); }
+
+/* 响应式：小屏幕隐藏图片，避免适配问题 */
+@media (max-width: 1200px) {
+    .fan-container {
+        display: none !important;
+    }
+    .huizhou-component {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+}
+@media (max-width: 768px) {
+    .component-card, .special-section {
+        padding: 1.2rem;
+    }
+}

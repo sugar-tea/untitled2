@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美学文化 - 徽派建筑</title>
+    <link rel="stylesheet" href="common.css">
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", SimSun, sans-serif;
+        }
+
+        body {
+            background-color: #f8f5f0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 容器样式 */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* 板块样式 */
+        .section {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 28px;
+            color: #8c1f1f;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e67e22;
+        }
+
+        /* 文化项样式 */
+        .culture-item {
+            margin-bottom: 40px;
+        }
+
+        .culture-item h3 {
+            font-size: 22px;
+            color: #e67e22;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .culture-item h3::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 20px;
+            background-color: #e67e22;
+        }
+
+        .culture-item p {
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-indent: 2em;
+        }
+
+        /* 图片网格样式 */
+        .img-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .img-grid img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* 引用样式 */
+        .quote {
+            font-style: italic;
+            color: #666;
+            margin: 10px 0;
+            padding-left: 15px;
+            border-left: 3px solid #e67e22;
+        }
+
+        /* 返回顶部 */
+        .back-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 40px;
+            height: 40px;
+            background-color: #e67e22;
+            color: #ffffff;
+            text-align: center;
+            line-height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+
+        /* 页脚样式 */
+        footer {
+            background-color: #8c1f1f;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="nav">
+        <a href="index.html">首页</a>
+        <a href="overview.html">建筑总览</a>
+        <a href="category.html">建筑分类</a>
+        <a href="structure.html">结构技艺</a>
+        <a href="famous.html">经典名筑</a>
+        <a href="regional.html">地域特色</a>
+        <a href="culture.html" class="active">美学文化</a>
+        <a href="protect.html">保护传承</a>
+        <a href="about.html">关于本站</a>
+        <a href="login.html" id="loginLink">登录</a>
+        <a href="history.html">浏览记录</a>
+    </div>
+</header>
+
+<div class="container">
+    <section class="section">
+        <h2>形意共生，文融于筑——徽派建筑美学文化</h2>
+
+        <!-- 1. 对称美学与秩序 (8张) -->
+        <div class="culture-item">
+            <h3>徽派对称美学与秩序</h3>
+            <p>以中轴对称为核心，民居天井、牌坊、祠堂均遵循严格对称布局，体现徽州宗法礼制与中庸秩序之美。</p>
+            <p>马头墙阶梯错落、白墙黛瓦线条规整，在对称中求变化，形成庄重又灵动的视觉韵律。</p>
+            <div class="img-grid">
+                <img src=".idea/reg/1.jpg" alt="宏村月沼全景1">
+                <img src=".idea/reg/2.jpg" alt="马头墙特写1">
+                <img src=".idea/reg/4.jpg" alt="西递村落俯瞰1">
+                <img src=".idea/reg/16.jpg" alt="天井庭院1">
+                <img src=".idea/reg/19.jpg" alt="宏村月沼全景2">
+                <img src=".idea/reg/17.jpg" alt="马头墙特写2">
+                <img src=".idea/reg/18.jpg" alt="西递村落俯瞰2">
+                <img src=".idea/reg/20.jpg" alt="天井庭院2">
+            </div>
+        </div>
+
+        <!-- 2. 风水与自然观 (6张) -->
+        <div class="culture-item">
+            <h3>风水与自然观</h3>
+            <p>背山面水、藏风聚气，宏村牛形水系、村落选址均遵循「天人合一」理念，建筑与山水田园和谐共生。天井「四水归堂」、水系蜿蜒布局，既是实用设计，也承载着徽州人对自然节律的敬畏与顺应。</p>
+            <div class="img-grid">
+                <img src=".idea/reg/3.jpg" alt="宏村牛形水系示意图1">
+                <img src=".idea/reg/15.jpg" alt="天井仰视1">
+                <img src=".idea/reg/18.jpg" alt="宏村月沼1">
+                <img src=".idea/reg/19.jpg" alt="水圳小巷1">
+                <img src=".idea/reg/20.jpg" alt="宏村牛形水系示意图2">
+            </div>
+        </div>
+
+        <!-- 3. 色彩等级象征 (10张) -->
+        <div class="culture-item">
+            <h3>色彩等级象征</h3>
+            <p>以白墙黛瓦为基底，青灰石材点缀，素雅克制，体现徽州民居「低调内敛、藏富不露」的文化特质。木雕/砖雕以木色、青灰为主，无艳丽色彩，契合徽商「重儒轻奢」的审美取向，色彩即家风。</p>
+            <div class="img-grid">
+                <img src=".idea/reg/6.jpg" alt="白墙黛瓦1">
+                <img src=".idea/reg/12.jpg" alt="马头墙色彩1">
+                <img src=".idea/reg/14.jpg" alt="木雕细节1">
+                <img src=".idea/reg/27.jpg" alt="砖雕特写1">
+                <img src=".idea/reg/29.jpg" alt="白墙黛瓦2">
+                <img src=".idea/reg/31.jpg" alt="马头墙色彩2">
+                <img src=".idea/reg/33.jpg" alt="木雕细节2">
+                <img src=".idea/reg/37.jpg" alt="砖雕特写2">
+                <img src=".idea/reg/38.jpg" alt="白墙黛瓦3">
+                <img src=".idea/reg/39.jpg" alt="马头墙色彩3">
+            </div>
+        </div>
+
+        <!-- 4. 诗词中的徽派古建筑 (10张) -->
+        <div class="culture-item">
+            <h3>诗词中的徽派古建筑</h3>
+            <div class="quote">白墙黛瓦映青山，曲水绕村入画来。</div>
+            <div class="quote">石坊无言镌忠孝，马头墙下忆徽商。</div>
+            <div class="img-grid">
+                <img src=".idea/cul/47.png" alt="宏村月沼倒影1">
+                <img src=".idea/cul/48.png" alt="牌坊群1">
+                <img src=".idea/cul/49.png" alt="水圳小巷1">
+                <img src=".idea/cul/50.png" alt="山水村落1">
+                <img src=".idea/cul/51.png" alt="宏村月沼倒影2">
+                <img src=".idea/cul/52.png" alt="牌坊群2">
+                <img src=".idea/cul/53.png" alt="水圳小巷2">
+                <img src=".idea/cul/54.png" alt="山水村落2">
+                <img src=".idea/cul/55.png" alt="宏村月沼倒影3">
+            </div>
+        </div>
+
+        <!-- 5. 徽派工艺精神与现代建筑影响 (6张) -->
+        <div class="culture-item">
+            <h3>徽派工艺精神与现代建筑影响</h3>
+            <p>以榫卯为骨，木构件凹凸相扣、无钉少胶，刚柔相济适配山地地形，是东方木作智慧的极致；以三雕为韵，木雕饰梁柱、砖雕妆门楼、石雕固基坊，把花鸟典故、忠孝节义刻进建筑，让纹饰成为文化的载体。马头墙层数、牌坊形制暗含宗法等级，是礼制的空间表达；天井聚财、牌坊镌忠孝，承载着“敬天惜物、忠孝传家”的民俗信仰；它是徽州山水、徽商文脉与匠人匠心的总和，是东方“天人合一”人居理想的典范。</p>
+            <p>徽派「留白造境」「天人合一」理念，被现代建筑借鉴用于中式住宅、文旅空间设计。马头墙轮廓、榫卯结构逻辑，成为东方建筑符号，助力传统营造智慧走向当代设计。</p>
+            <div class="img-grid">
+                <img src=".idea/reg/24.jpg" alt="榫卯结构1">
+                <img src=".idea/reg/25.jpg" alt="木雕细节1">
+                <img src=".idea/reg/21.jpg" alt="现代徽派建筑1">
+                <img src=".idea/reg/22.jpg" alt="马头墙现代转译1">
+                <img src=".idea/reg/23.jpg" alt="榫卯结构2">
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="back-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
+<footer>
+    <p>千年营造 · 徽州古代建筑数字博物馆 © 2026 计算机设计大赛作品</p>
+</footer>
+<script src="common.js"></script>
+<script>
+    // 浏览记录逻辑
+    window.onload = function() {
+        recordPageVisit();
+    };
+
+    const pageNameMap = {
+        'index.html': '首页',
+        'overview.html': '建筑总览',
+        'category.html': '建筑分类',
+        'structure.html': '结构技艺',
+        'famous.html': '经典名筑',
+        'regional.html': '地域特色',
+        'culture.html': '美学文化',
+        'protect.html': '保护传承',
+        'about.html': '关于本站',
+        'login.html': '登录/注册',
+        'history.html': '浏览记录'
+    };
+
+    function getCurrentPageName() {
+        const path = window.location.pathname;
+        const fileName = path.split('/').pop();
+        return pageNameMap[fileName] || '未知页面';
+    }
+
+    function recordPageVisit() {
+        const currentPage = getCurrentPageName();
+        const now = Date.now();
+
+        let historyRecords = localStorage.getItem('pageHistory');
+        historyRecords = historyRecords ? JSON.parse(historyRecords) : [];
+
+        const pageIndex = historyRecords.findIndex(item => item.pageName === currentPage);
+
+        if (pageIndex > -1) {
+            historyRecords[pageIndex].lastVisitTime = now;
+            historyRecords[pageIndex].visitCount += 1;
+        } else {
+            historyRecords.push({
+                pageName: currentPage,
+                firstVisitTime: now,
+                lastVisitTime: now,
+                visitCount: 1
+            });
+        }
+
+        localStorage.setItem('pageHistory', JSON.stringify(historyRecords));
+    }
+</script>
+</body>
+</html>
